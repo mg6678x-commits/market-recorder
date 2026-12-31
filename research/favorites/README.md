@@ -12,6 +12,9 @@ Kalshi lists the same matches, so its price history can test the rule on far mor
 | M15 (skipped by the bot) | 501 | | -2.4% | |
 | W15 (skipped by the bot) | 392 | | -1.4% | |
 
+**Older matches do not confirm it.** Jun 29 - Nov 25 2026 (`HISTORY.md`, still being extended back to May): 3,067 bets, 82.6% won,
+**-0.9%** (90% range -2.2 to +0.6). August and October lost, November won. The good result above is most likely a good stretch.
+
 Limits: these are Kalshi prices, not Polymarket US prices, and "4 h before the end" stands in for "just before the start".
 Waiting at the bid instead of paying the ask filled 46 of 530 times and those bets returned -2.1%, so it does not help.
 
