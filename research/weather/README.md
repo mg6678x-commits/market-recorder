@@ -23,3 +23,19 @@ Update, same day (unfinished Dec 31 report removed; final code in /weather):
 
 Nearby stations added nothing once HRRR was in. Against real prices (Dec 29-30, 46 forecasts): our miss 1.69 F,
 market 1.46 F; paper bets at 5%+ edge -43%, 8%+ edge -54%. Not good enough to bet.
+
+# Six weeks of real prices (Kalshi, Nov 16 - Dec 30 2026)
+Kalshi's daily high/low markets settle on the same official reports for 9 of our 10 airports, and its price history is
+public. 811 city-days, 1,217 forecasts (evening and morning), models trained only on earlier dates:
+
+| | Avg miss (F) | Odds error |
+|---|---|---|
+| Official forecast | 2.00 | 0.1292 |
+| Ours (all sources) | 1.45 | 0.1103 |
+| Market | 1.11 | 0.0912 |
+
+- Betting our model against the market at 8%+ edge: 1,783 paper bets, -22% (90% range -31 to -13).
+- Best blend of our forecast with the market's price puts 0% weight on ours, in both halves. It adds nothing yet.
+- Found by looking: evening favorites priced 60-92c returned +11.4% on 145 bets. Check on 28 random older days
+  (May-Nov, never looked at): +2.7% on 57 bets, range -12 to +19. Unproven. Rest of the older prices still to pull.
+Scripts: kal.py, kvs.py, kv2.py, kh.py, kh2.py, kfav.py
