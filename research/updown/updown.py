@@ -5,6 +5,7 @@ python updown.py list 15M|H      settled markets of every 15-minute / hourly typ
 python updown.py quotes 15M|H    their 1-minute prices -> one row per market, minute and side at 60c+ -> work/rows_*.pkl
 """
 import os, pickle, sys, time
+import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, f"{HERE}/../kalshi_scan")
 import scan
@@ -13,6 +14,7 @@ os.makedirs(WORK, exist_ok=True)
 MINS = {"15M": (1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 13, 14), "H": (1, 2, 3, 4, 5, 6, 8, 10, 15, 20, 30, 40, 48, 55)}
 STOP = .30
 num, ep = scan.num, scan.ep
+RAW = {}
 
 
 def must(path, **q):
@@ -78,11 +80,17 @@ def side_rows(candles, end, close, won, mins):
             for z in c[i + 1:]:
                 b_close, b_low, b_open = (z[1], z[3], z[5]) if yes else (1 - z[2], 1 - z[4], 1 - z[6])
                 traded = (z[7] if yes else (None if z[8] is None else 1 - z[8]))
-                if b_close <= STOP or (b_low <= STOP and traded is not None and traded <= STOP + .02):
+                empty = z[1] <= .011 and z[2] >= .989 or z[0] >= close - 1     # the book is wiped when a market closes
+                if (b_close <= STOP and not empty) or (b_low <= STOP and traded is not None and traded <= STOP + .02):
                     sell, low = min(STOP, b_open), max(b_low, 0)
                     break
             out.append((left, yes, round(ask, 4), round(bid, 4), won if yes else 1 - won, sell, low, q[9]))
     return out
+
+
+def save(out, done, R):
+    pickle.dump((done, R), open(out, "wb"))
+    pickle.dump(RAW, open(out.replace("rows_", "raw_"), "wb"))
 
 
 def quotes(kind):
@@ -92,8 +100,14 @@ def quotes(kind):
     for s, rows in M.items():
         for r in rows:
             ends[r[1]] = max(ends.get(r[1], 0), r[3])      # some hourly markets close early once decided
-    done, R = pickle.load(open(out, "rb")) if os.path.exists(out) else (set(), [])
-    todo = sorted(((ends[r[1]], s, r) for s, rows in M.items() for r in rows if r[0] not in done), key=lambda x: x[0])
+    done, R = set(), []
+    every = sorted(((ends[r[1]], s, r) for s, rows in M.items() for r in rows if r[0] not in done), key=lambda x: x[0])
+    first = [x for x in every if x[1] in ("KXBTC15M", "KXBTCD")]      # the bot's own coin first
+    for todo in (first, [x for x in every if x[1] not in ("KXBTC15M", "KXBTCD")]):
+        collect(kind, todo, done, R, out)
+
+
+def collect(kind, todo, done, R, out):
     span = {"15M": 15, "H": 60}[kind]
     print(len(todo), "markets to do", flush=True)
     i, t0, last = 0, time.time(), time.time()
@@ -113,15 +127,17 @@ def quotes(kind):
                 c.append((z["end_period_ts"], f(yb, "close_dollars", 0), f(ya, "close_dollars", 1), f(yb, "low_dollars", 0),
                           f(ya, "high_dollars", 1), f(yb, "open_dollars", 0), f(ya, "open_dollars", 1),
                           num(p.get("low_dollars")), num(p.get("high_dollars")), num(z.get("volume_fp")) or 0))
-            for q in side_rows(c, end, r[3], r[4], MINS[kind]):
-                R.append((s, r[1], r[0], end, r[5]) + q)
+            Q = side_rows(c, end, r[3], r[4], MINS[kind])
+            R += [(s, r[1], r[0], end, r[5]) + q for q in Q]
+            if Q:
+                RAW[r[0]] = np.array([[np.nan if v is None else v for v in z] for z in sorted(c)], dtype="float64")
             done.add(r[0])
         i = j
-        if time.time() - last > 60:
+        if time.time() - last > 240:
             last = time.time()
-            pickle.dump((done, R), open(out, "wb"))
+            save(out, done, R)
             print(f"{i}/{len(todo)} markets, {len(R)} rows, {time.time() - t0:.0f}s, slowed {scan.slow[0]}", flush=True)
-    pickle.dump((done, R), open(out, "wb"))
+    save(out, done, R)
     print("finished", len(done), "markets,", len(R), "rows", flush=True)
 
 
