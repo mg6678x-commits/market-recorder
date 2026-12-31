@@ -1,0 +1,39 @@
+name: recorder
+on:
+  schedule:
+    - cron: "37 * * * *"   # queues the next shift; only one runs at a time
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: recorder
+  cancel-in-progress: false
+jobs:
+  gate:   # a private repo has limited free minutes, so wait until it's public
+    runs-on: ubuntu-latest
+    outputs:
+      private: ${{ steps.v.outputs.private }}
+    steps:
+      - id: v
+        run: echo "private=$(gh api repos/$GITHUB_REPOSITORY --jq .private)" >> "$GITHUB_OUTPUT"
+        env:
+          GH_TOKEN: ${{ github.token }}
+  record:
+    needs: gate
+    if: needs.gate.outputs.private == 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: |
+          git config user.name recorder
+          git config user.email recorder@users.noreply.github.com
+          exec python recorder.py
+        env:
+          GIT_SYNC: "1"
