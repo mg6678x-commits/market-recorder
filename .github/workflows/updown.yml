@@ -1,0 +1,30 @@
+name: updown
+# One-off research: the live BTC rule on Kalshi's 15-minute and hourly markets. No orders, no keys. Started by hand only.
+on:
+  workflow_dispatch:
+concurrency:
+  group: updown
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        kind: ["15M", "H"]
+    env:
+      UPDOWN_WORK: /tmp/work
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - run: timeout 5h sh -c "python -u research/updown/updown.py list ${{ matrix.kind }} && python -u research/updown/updown.py quotes ${{ matrix.kind }}" || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: updown-${{ matrix.kind }}
+          path: /tmp/work
+          retention-days: 14
