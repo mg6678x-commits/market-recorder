@@ -1,0 +1,31 @@
+name: kalshi-scan
+# One-off research: old Kalshi prices vs results, for every market type. No orders, no keys. Started by hand only.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: kalshi-scan
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests pandas numpy tabulate
+      - run: |
+          git config user.name recorder
+          git config user.email recorder@users.noreply.github.com
+          for round in 1 2 3 4 5 6; do
+            python research/kalshi_scan/scan.py 50
+            python research/kalshi_scan/report.py || true
+            git add research/kalshi_scan && git commit -qm "kalshi scan: round $round" || true
+            for i in 1 2 3 4 5 6 7 8; do git push -q && break; sleep $((RANDOM % 6 + 1)); git pull -q --rebase; done
+            left=$(python -c "import json;A=json.load(open('research/kalshi_scan/active.json'));d=set(json.load(open('research/kalshi_scan/done.json')));print(sum(1 for a in A if A[a][1]>=2000 and a not in d))")
+            echo "types left: $left"; [ "$left" = 0 ] && break
+          done
