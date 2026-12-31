@@ -1,0 +1,29 @@
+name: favorites-history
+# One-off research: the pre-match favourites rule on older matches. No orders, no keys. Started by hand only.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: favorites-history
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests pandas numpy tabulate
+      - run: |
+          git config user.name recorder
+          git config user.email recorder@users.noreply.github.com
+          for round in 1 2 3 4 5 6; do
+            python research/favorites/history.py 50 | tee /tmp/o
+            git add research/favorites && git commit -qm "favorites history: round $round" || true
+            for i in 1 2 3 4 5 6 7 8; do git push -q && break; sleep $((RANDOM % 6 + 1)); git pull -q --rebase; done
+            grep -q '^left 0' /tmp/o && break
+          done
