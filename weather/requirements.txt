@@ -1,0 +1,5 @@
+requests>=2.31,<3
+pandas>=2.2
+numpy
+lightgbm>=4.3
+eccodes>=2.40

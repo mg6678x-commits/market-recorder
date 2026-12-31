@@ -1,0 +1,35 @@
+name: weather-log
+# Logs our temperature forecast next to the market's prices. Record only: no orders, no keys.
+on:
+  schedule:
+    - cron: "40 20 * * *"   # waits for 5 PM ET (22:00 UTC): tomorrow's high and low
+    - cron: "40 11 * * *"   # waits for 8 AM ET (13:00 UTC): today's high
+  workflow_dispatch:
+    inputs:
+      when:
+        type: choice
+        options: [eve, morn]
+        default: eve
+permissions:
+  contents: write
+concurrency:
+  group: weather-log
+jobs:
+  log:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r weather/requirements.txt
+      - run: |
+          git config user.name recorder
+          git config user.email recorder@users.noreply.github.com
+          python weather/live.py "$WHEN"
+        env:
+          WHEN: ${{ inputs.when }}
+          GIT_SYNC: "1"

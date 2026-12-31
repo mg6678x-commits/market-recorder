@@ -11,7 +11,15 @@ Question: which data makes the next-day high/low forecast more accurate, and is 
 | E + weather balloons | 1.76 | 1.54 | 1.64 |
 | F + live airport readings vs forecast | 1.70 | 1.51 | 1.57 |
 
-Against real Polymarket US prices (Dec 29-30 only, 46 events): the market was clearly more accurate and every
-edge size lost about half its stake. More accurate than the official forecast is not yet enough.
-Not tried yet: HRRR (hourly high-resolution model), nearby stations, ocean buoys, satellite cloud.
-Order: pull.py (needs GFS and NBS), obs.py, model.py, addobs.py, fit.py, mkt.py.
+Update, same day (unfinished Dec 31 report removed; final code in /weather):
+
+| Data added | High, evening before | Low, evening before | High, morning of |
+|---|---|---|---|
+| official alone | 1.88 | 1.94 | 1.76 |
+| NOAA data (row F) | 1.69 | 1.51 | 1.56 |
+| + HRRR | 1.62 | 1.46 | 1.45 |
+| + European model (ECMWF IFS) | 1.60 | 1.43 | 1.43 |
+| + European AI model (AIFS) | 1.53 | 1.39 | 1.39 |
+
+Nearby stations added nothing once HRRR was in. Against real prices (Dec 29-30, 46 forecasts): our miss 1.69 F,
+market 1.46 F; paper bets at 5%+ edge -43%, 8%+ edge -54%. Not good enough to bet.
