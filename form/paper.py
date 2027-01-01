@@ -23,6 +23,7 @@ import requests
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import court
+import ideas
 import own
 import rust
 from model import Model
@@ -312,6 +313,16 @@ def main():
     except (Exception, SystemExit) as e:            # the extra version must never stop the main one
         print("extra versions skipped this time:", repr(e)[:200])
     done = lambda R: [r for r in R if r["status"] == "bought" and r.get("won") is not None]
+    I = {}
+    try:
+        t0 = begin or ep(ideas.START)
+        M = [r for r in (Z or []) if ep(r["time_utc"]) >= t0]
+        two = [r for r in ideas.second_bets([r for r in (Z or []) if ep(r["time_utc"]) >= t0 - 6 * 3600], rows, chance, fee, ep, unchanged, SLIP, EDGE, LOW, HIGH) if ep(r["time_utc"]) >= t0]
+        for r in done(two):
+            grade(r)
+        I = dict(second=two, set1=[r for r in M if ideas.after_set_1(r["score"])], even=[r for r in M if r["seen"] < .6], big=[r for r in M if r["edge"] >= .08])
+    except (Exception, SystemExit) as e:
+        print("ideas skipped this time:", repr(e)[:200])
     out = ["# New tennis model (paper, no orders)", ""]
     for name, R, since in (("Locked version", L, "1:30 PM"), ("Lessons from the first bot: no W15, W35 or set 3", Z, "1:30 PM"), ("Opponent back from a 4-8 week break", B, "5:30 PM"), ("Taught on our own data", O, "5:00 PM"), ("Our own data, no W15, W35 or set 3", OZ, "5:00 PM"), ("With court speed", C, "2:00 PM"), ("Picky: hard court, set-1 winner, 5-8% edge", K, "4:00 PM")):
         if R is None:
@@ -322,6 +333,12 @@ def main():
         if D:
             conf, staked = sum(r["profit_conf"] for r in D), sum(r["size_conf"] for r in D)
             out += ["", f"Same bets sized by confidence: {conf:+.2f} on ${staked:.0f} ({100 * conf / staked:+.1f}%).", ""]
+    if I:
+        out += ["## Ideas on trial", "", f"Since {'test run ' + sys.argv[1] if test else 'Jan 1 2027, 6:00 PM ET'}. Rules in ideas.py, written down before these matches.", "", "| | Bets | Won | Profit | Return | Range |", "|---|---|---|---|---|---|"]
+        for k, R in I.items():
+            D2 = done(R)
+            pl = sum(r["profit"] for r in D2)
+            out.append(f"| {ideas.NAMES[k]} | {len(D2)} | {100 * sum(r['won'] for r in D2) / len(D2):.0f}% | {pl:+.2f} | {100 * pl / len(D2):+.1f}% | {spread(D2)} |" if D2 else f"| {ideas.NAMES[k]} | 0 | | | | |")
     print("\n".join(out))
     if test:
         return
@@ -333,7 +350,7 @@ def main():
     with open(f"{HERE}/app.json", "w") as f:
         json.dump(dict(updated=int(time.time()), since=START, signals=len(L), **part(D), staked=len(D), range=spread(D),
                        men=part([r for r in D if r["tour"] == "men"]), women=part([r for r in D if r["tour"] == "women"]), dogs=part([r for r in D if r["group"] == "underdog ahead"]),
-                       court=part(done(C)) if C is not None else None, picky=part(done(K)) if K is not None else None, lessons=part(done(Z)) if Z is not None else None, rust=part(done(B)) if B is not None else None, own=part(done(O)) if O is not None else None, own_lessons=part(done(OZ)) if OZ is not None else None, fills=[row(r) for r in D[-1500:]], open=[row(r) for r in live]), f)
+                       court=part(done(C)) if C is not None else None, picky=part(done(K)) if K is not None else None, lessons=part(done(Z)) if Z is not None else None, rust=part(done(B)) if B is not None else None, own=part(done(O)) if O is not None else None, own_lessons=part(done(OZ)) if OZ is not None else None, ideas=[dict(name=ideas.NAMES[k], **part(done(R))) for k, R in I.items()], fills=[row(r) for r in D[-1500:]], open=[row(r) for r in live]), f)
 
 
 if __name__ == "__main__":

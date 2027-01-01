@@ -71,3 +71,13 @@ def test_time_away_skips_the_current_event():
     assert p.away("Cy Di", 20743 * day) is None and p.away("New Player", 20743 * day) is None
     assert p.rusty_opponent(dict(match="Cy Di vs Ann Bo", pick="Cy Di"), 20743 * day)
     assert not p.rusty_opponent(dict(match="Cy Di vs Ann Bo", pick="Ann Bo"), 20743 * day)
+
+
+def test_ideas():
+    i = P.ideas
+    assert i.after_set_1("6-4") and i.after_set_1("7-6 1-1") and not i.after_set_1("5-4") and not i.after_set_1("6-4 2-1") and not i.after_set_1("6-4 4-6 1-0")
+    row = lambda m, ask, score="6-3 1-0": dict(slug="itf-a-b", time_utc=f"2027-01-02T10:{m:02d}:00+00:00", home="A", away="B", tour="men", prior_home="0.5", score=score, home_ask=str(ask), home_bid=str(round(ask - .01, 2)), away_ask=".4", away_bid=".3")
+    L = [dict(slug="itf-a-b", time_utc="2027-01-02T10:00:00+00:00", pick="A", status="bought", won=1.0)]
+    go = lambda *r: i.second_bets(L, list(r), P.chance, P.fee, P.ep, P.unchanged, P.SLIP, P.EDGE, P.LOW, P.HIGH)
+    x = go(row(0, .6), row(10, .6), row(16, .6), row(17, .6)); assert len(x) == 1 and x[0]["status"] == "bought" and x[0]["price"] == .6 and x[0]["time_utc"][11:16] == "10:16"
+    assert go(row(0, .6), row(16, .6), row(17, .7))[0]["status"] == "gone" and go(row(0, .6), row(16, .84), row(17, .84)) == []
