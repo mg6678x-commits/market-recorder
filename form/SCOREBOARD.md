@@ -33,12 +33,12 @@ Since Jan 1 2027, 5:30 PM ET. $1 a bet, full fee. 0 signals: 0 finished, 0 open,
 No finished bets yet.
 ## Taught on our own data
 
-Since Jan 1 2027, 5:00 PM ET. $1 a bet, full fee. 0 signals: 0 finished, 0 open, 0 got away.
+Since Jan 1 2027, 5:00 PM ET. $1 a bet, full fee. 2 signals: 0 finished, 1 open, 1 got away.
 
 No finished bets yet.
 ## Our own data, no W15, W35 or set 3
 
-Since Jan 1 2027, 5:00 PM ET. $1 a bet, full fee. 0 signals: 0 finished, 0 open, 0 got away.
+Since Jan 1 2027, 5:00 PM ET. $1 a bet, full fee. 2 signals: 0 finished, 1 open, 1 got away.
 
 No finished bets yet.
 ## With court speed
