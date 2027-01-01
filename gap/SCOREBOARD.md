@@ -27,4 +27,4 @@ Since 2026-12-31T22:11+00:00. 5 shares per offer, no fee, held to the end.
 | xrp | 259 | 138 | 615 | -34.35 | -5.6c | -8.9c to -2.7c |
 
 Wide fills by how they happened: traded 18 (+1.2c a share), crossed 46 (-9.8c a share).
-Looks that got no answer: 56.3%.
+Looks that got no answer: 58.6%.
