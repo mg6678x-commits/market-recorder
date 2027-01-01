@@ -6,9 +6,9 @@ Since 2026-12-31T22:11+00:00. 5 shares per offer, no fee, held to the end.
 
 | Coin | Offers | Fills | Shares | Profit | Per share | Range by market |
 |---|---|---|---|---|---|---|
-| all | 97 | 27 | 115 | -12.66 | -11.0c | -25.8c to +6.2c |
-| doge | 46 | 14 | 58 | -1.52 | -2.6c | too few yet |
-| zec | 47 | 11 | 46 | -10.49 | -22.6c | too few yet |
+| all | 129 | 34 | 145 | -15.46 | -10.7c | -23.7c to +3.9c |
+| doge | 58 | 17 | 73 | -3.27 | -4.5c | too few yet |
+| zec | 67 | 15 | 62 | -11.54 | -18.8c | too few yet |
 | sol | 1 | 0 | 0 | +0.00 | +0.0c | too few yet |
 | xrp | 3 | 2 | 10 | -0.65 | -6.5c | too few yet |
 
@@ -16,14 +16,14 @@ Since 2026-12-31T22:11+00:00. 5 shares per offer, no fee, held to the end.
 
 | Coin | Offers | Fills | Shares | Profit | Per share | Range by market |
 |---|---|---|---|---|---|---|
-| all | 957 | 412 | 1901 | -120.46 | -6.3c | -8.3c to -4.3c |
-| doge | 169 | 63 | 289 | -33.27 | -11.5c | too few yet |
-| zec | 173 | 66 | 288 | -15.68 | -5.4c | too few yet |
-| bnb | 176 | 73 | 346 | -26.07 | -7.5c | too few yet |
-| hype | 179 | 67 | 335 | -21.11 | -6.3c | too few yet |
-| eth | 88 | 45 | 215 | -0.44 | -0.2c | too few yet |
-| sol | 71 | 43 | 193 | -9.67 | -5.0c | too few yet |
-| xrp | 101 | 55 | 235 | -14.22 | -6.0c | too few yet |
+| all | 1276 | 571 | 2600 | -135.93 | -5.2c | -6.9c to -3.6c |
+| doge | 227 | 84 | 394 | -39.47 | -10.0c | -15.9c to -5.6c |
+| zec | 223 | 92 | 380 | -22.17 | -5.8c | -11.4c to -0.0c |
+| bnb | 231 | 98 | 452 | -26.32 | -5.8c | -8.7c to -2.9c |
+| hype | 228 | 92 | 455 | -24.76 | -5.4c | -8.8c to -2.8c |
+| eth | 123 | 64 | 294 | +0.03 | +0.0c | too few yet |
+| sol | 102 | 64 | 288 | -8.22 | -2.9c | -8.9c to +3.3c |
+| xrp | 142 | 77 | 337 | -15.02 | -4.5c | -9.0c to -0.0c |
 
-Wide fills by how they happened: traded 9 (-1.7c a share), crossed 18 (-14.0c a share).
+Wide fills by how they happened: traded 10 (+3.8c a share), crossed 24 (-14.7c a share).
 Looks that got no answer: 0.0%.
