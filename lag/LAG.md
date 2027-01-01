@@ -18,35 +18,35 @@ Record only, no bets. A jump = Kalshi's middle price moves 4c+ within 10 seconds
 | 120 | 111% | 6% | -4.8 (2) |
 | 300 | 120% | 9% | -1.4 (3) |
 
-## Tennis: 90 jumps in 11 markets
+## Tennis: 91 jumps in 11 markets
 
 | Seconds after | Polymarket US has moved | Still 1c+ cheap after fees | Avg result if bought then (c per share, vs Kalshi 5 min later) |
 |---|---|---|---|
-| 1 | 47% | 40% | +3.3 (36) |
-| 2 | 47% | 40% | +3.3 (36) |
+| 1 | 48% | 40% | +3.3 (36) |
+| 2 | 48% | 40% | +3.3 (36) |
 | 5 | 99% | 0% | - |
 | 10 | 100% | 0% | - |
 | 20 | 103% | 0% | - |
 | 30 | 108% | 9% | -0.7 (8) |
 | 45 | 116% | 19% | +0.6 (17) |
-| 60 | 125% | 24% | -2.8 (22) |
-| 120 | 109% | 24% | -0.8 (22) |
-| 300 | 113% | 33% | -1.9 (30) |
+| 60 | 124% | 25% | -2.9 (23) |
+| 120 | 107% | 25% | -0.8 (23) |
+| 300 | 111% | 34% | -1.9 (31) |
 
-## Other live games: 1420 jumps in 103 markets
+## Other live games: 1433 jumps in 103 markets
 
 | Seconds after | Polymarket US has moved | Still 1c+ cheap after fees | Avg result if bought then (c per share, vs Kalshi 5 min later) |
 |---|---|---|---|
-| 1 | 59% | 28% | +3.9 (398) |
-| 2 | 61% | 26% | +3.9 (376) |
+| 1 | 59% | 28% | +4.1 (401) |
+| 2 | 61% | 26% | +4.1 (379) |
 | 5 | 107% | 1% | +1.0 (16) |
-| 10 | 110% | 3% | -7.7 (36) |
-| 20 | 110% | 7% | -3.3 (102) |
-| 30 | 110% | 13% | -1.9 (178) |
-| 45 | 109% | 17% | -2.4 (238) |
-| 60 | 110% | 20% | -2.9 (281) |
-| 120 | 107% | 25% | -1.9 (362) |
-| 300 | 100% | 33% | -2.2 (474) |
+| 10 | 110% | 3% | -6.8 (37) |
+| 20 | 110% | 7% | -3.0 (103) |
+| 30 | 110% | 12% | -1.9 (178) |
+| 45 | 110% | 17% | -2.5 (240) |
+| 60 | 111% | 20% | -2.9 (284) |
+| 120 | 108% | 26% | -1.8 (366) |
+| 300 | 101% | 33% | -2.2 (477) |
 
-Cheap offers checked in the real order book: 3222, middle size 1 shares.
+Cheap offers checked in the real order book: 3293, middle size 1 shares.
 
