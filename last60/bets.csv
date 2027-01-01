@@ -81,3 +81,5 @@ time_utc,market,coin,side,seconds_left,seen,price,chance,edge,shares_there,statu
 2027-01-01T22:09:11+00:00,cpcsol-sol-updown-5m-2027-01-01-2205z,sol,Down,48,0.67,0.67,0.765,0.0796,1.0,gone,0.0,,,
 2027-01-01T22:09:09+00:00,cpc-btc-updown-5m-2027-01-01-2205z,btc,Up,50,0.69,0.79,0.7369,0.0321,,gone,1.0,,,
 2027-01-01T22:14:31+00:00,cpchype-hype-updown-5m-2027-01-01-2210z,hype,Down,28,0.88,0.91,0.9235,0.0361,,gone,1.0,,,
+2027-01-01T22:24:04+00:00,cpcsol-sol-updown-5m-2027-01-01-2220z,sol,Down,55,0.84,0.77,0.8981,0.0488,95.67,bought,0.0,-1.016,1.53,-1.55
+2027-01-01T22:24:13+00:00,cpceth-eth-updown-5m-2027-01-01-2220z,eth,Up,46,0.66,0.73,0.7095,0.0339,,gone,1.0,,,
