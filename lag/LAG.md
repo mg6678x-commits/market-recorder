@@ -18,35 +18,35 @@ Record only, no bets. A jump = Kalshi's middle price moves 4c+ within 10 seconds
 | 120 | 111% | 6% | -4.8 (2) |
 | 300 | 120% | 9% | -1.4 (3) |
 
-## Tennis: 76 jumps in 11 markets
+## Tennis: 90 jumps in 11 markets
 
 | Seconds after | Polymarket US has moved | Still 1c+ cheap after fees | Avg result if bought then (c per share, vs Kalshi 5 min later) |
 |---|---|---|---|
-| 1 | 36% | 46% | +3.5 (35) |
-| 2 | 36% | 46% | +3.5 (35) |
-| 5 | 98% | 0% | - |
-| 10 | 99% | 0% | - |
-| 20 | 102% | 0% | - |
-| 30 | 109% | 7% | -0.3 (5) |
-| 45 | 118% | 20% | +0.4 (15) |
-| 60 | 132% | 24% | +0.4 (18) |
-| 120 | 116% | 22% | +0.8 (17) |
-| 300 | 137% | 30% | -2.0 (23) |
+| 1 | 47% | 40% | +3.3 (36) |
+| 2 | 47% | 40% | +3.3 (36) |
+| 5 | 99% | 0% | - |
+| 10 | 100% | 0% | - |
+| 20 | 103% | 0% | - |
+| 30 | 108% | 9% | -0.7 (8) |
+| 45 | 116% | 19% | +0.6 (17) |
+| 60 | 125% | 24% | -2.8 (22) |
+| 120 | 109% | 24% | -0.8 (22) |
+| 300 | 113% | 33% | -1.9 (30) |
 
-## Other live games: 1387 jumps in 103 markets
+## Other live games: 1420 jumps in 103 markets
 
 | Seconds after | Polymarket US has moved | Still 1c+ cheap after fees | Avg result if bought then (c per share, vs Kalshi 5 min later) |
 |---|---|---|---|
-| 1 | 58% | 28% | +3.9 (392) |
-| 2 | 61% | 27% | +3.9 (370) |
-| 5 | 107% | 1% | +3.2 (15) |
-| 10 | 110% | 2% | -7.4 (34) |
-| 20 | 110% | 7% | -3.2 (99) |
-| 30 | 110% | 13% | -2.1 (174) |
-| 45 | 109% | 17% | -2.6 (231) |
-| 60 | 111% | 20% | -3.0 (272) |
-| 120 | 107% | 26% | -2.1 (354) |
-| 300 | 100% | 33% | -2.2 (463) |
+| 1 | 59% | 28% | +3.9 (398) |
+| 2 | 61% | 26% | +3.9 (376) |
+| 5 | 107% | 1% | +1.0 (16) |
+| 10 | 110% | 3% | -7.7 (36) |
+| 20 | 110% | 7% | -3.3 (102) |
+| 30 | 110% | 13% | -1.9 (178) |
+| 45 | 109% | 17% | -2.4 (238) |
+| 60 | 110% | 20% | -2.9 (281) |
+| 120 | 107% | 25% | -1.9 (362) |
+| 300 | 100% | 33% | -2.2 (474) |
 
-Cheap offers checked in the real order book: 2855, middle size 1 shares.
+Cheap offers checked in the real order book: 3222, middle size 1 shares.
 
