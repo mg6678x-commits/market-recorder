@@ -1,0 +1,35 @@
+name: kalshi-history
+# One-off research: last-minute coin trades and older tennis prices from Kalshi's public history. No orders, no keys. Started by hand only.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: kalshi-history
+jobs:
+  get:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        job: [BTC, tennis, ETH, SOL, XRP, DOGE, HYPE, BNB, ZEC]
+    env:
+      DEEP_OUT: /tmp/work
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests numpy
+      - run: |
+          if [ "${{ matrix.job }}" = tennis ]; then python -u research/tennis_live/older.py 200
+          elif [ "${{ matrix.job }}" = BTC ]; then python -u research/last_minute/collect.py BTC 200 2
+          else python -u research/last_minute/collect.py ${{ matrix.job }} 70 2; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hist-${{ matrix.job }}
+          path: /tmp/work
+          retention-days: 30
