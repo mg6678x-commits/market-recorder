@@ -1,2 +1,7 @@
 time_utc,start,slug,match,rule,pick,side,market,seen,price,shares,chance,market_mid,edge,games,status,won,profit,size_conf,profit_conf
-2027-01-01T23:25:59+00:00,2027-01-01T23:29:00Z,ebfsa-bol-sas-2027-01-01-dh9,Bologna (Kavviro) vs. Sassuolo (goldfer),ratings,1,yes,atc-ebfsa-bol-sas-2027-01-01-dh9-draw,0.22,0.23,21.74,0.2888,0.215,0.0465,138,open,,,0.25,
+2027-01-01T23:25:59+00:00,2027-01-01T23:29:00Z,ebfsa-bol-sas-2027-01-01-dh9,Bologna (Kavviro) vs. Sassuolo (goldfer),ratings,1,yes,atc-ebfsa-bol-sas-2027-01-01-dh9-draw,0.22,0.23,21.74,0.2888,0.215,0.0465,138,done,1,3.2943,0.25,0.8236
+2027-01-01T23:30:11+00:00,2027-01-01T23:38:00Z,ebfpl-liv-che-2027-01-01-dh3,Liverpool (Rodja) vs. Chelsea (Int1liGenT),ratings,0,no,atc-ebfpl-liv-che-2027-01-01-dh3-liv,0.61,0.6197,8.07,0.7011,0.395,0.0651,18,done,1,0.5873,0.685,0.4023
+2027-01-01T23:34:54+00:00,2027-01-01T23:41:00Z,ebfsa-juv-roma-2027-01-01-dh9,Juventus (Simaponika) vs. Roma (v1zzy),ratings,1,yes,atc-ebfsa-juv-roma-2027-01-01-dh9-draw,0.15,0.16,31.25,0.2267,0.145,0.0573,124,done,0,-1.0584,0.273,-0.2889
+2027-01-01T23:43:32+00:00,2027-01-01T23:50:00Z,ebfpl-mca-che-2027-01-01-dh4,Man City (Maslja) vs. Chelsea (Int1liGenT),ratings,0,no,atc-ebfpl-mca-che-2027-01-01-dh4-mca,0.57,0.5797,8.63,0.6975,0.44,0.1009,19,open,,,0.961,
+2027-01-01T23:43:32+00:00,2027-01-01T23:50:00Z,ebfpl-mca-che-2027-01-01-dh4,Man City (Maslja) vs. Chelsea (Int1liGenT),blend,0,no,atc-ebfpl-mca-che-2027-01-01-dh4-mca,0.57,0.5797,8.63,0.6288,0.44,0.0322,19,open,,,0.306,
+2027-01-01T23:43:49+00:00,2027-01-01T23:50:00Z,ebfpl-liv-ars-2027-01-01-dh4,Liverpool (Rodja) vs. Arsenal (Dov1n),ratings,2,yes,atc-ebfpl-liv-ars-2027-01-01-dh4-ars,0.43,0.43,11.63,0.4881,0.425,0.0411,58,open,,,0.288,
