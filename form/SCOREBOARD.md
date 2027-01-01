@@ -26,6 +26,11 @@ Since Jan 1 2027, 1:30 PM ET. $1 a bet, full fee. 4 signals: 1 finished, 0 open,
 
 Same bets sized by confidence: +0.69 on $1 (+53.9%).
 
+## Opponent back from a 4-8 week break
+
+Since Jan 1 2027, 5:30 PM ET. $1 a bet, full fee. 0 signals: 0 finished, 0 open, 0 got away.
+
+No finished bets yet.
 ## Taught on our own data
 
 Since Jan 1 2027, 5:00 PM ET. $1 a bet, full fee. 0 signals: 0 finished, 0 open, 0 got away.
