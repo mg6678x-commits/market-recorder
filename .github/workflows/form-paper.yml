@@ -20,6 +20,12 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install requests numpy
+      - id: day
+        run: echo "d=$(date -u +%F)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4   # past match stats: fetched once a day, never saved in the repo
+        with:
+          path: /tmp/court_stats
+          key: court-stats-${{ steps.day.outputs.d }}
       - run: python form/paper.py
       - run: |
           git config user.name recorder

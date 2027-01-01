@@ -1,0 +1,35 @@
+import paper as P
+
+
+def snap(t, score, ha, aa, prior=.5, slug="utr-a-b-2027-01-02"):
+    return dict(time_utc=f"2027-01-02T10:{t:02d}:00+00:00", slug=slug, tour="men", home="Abe, Kodai", away="Ryusei Hashimoto", score=score, home_ask=str(ha), away_ask=str(aa),
+                home_bid=str(round(1 - aa, 2)), away_bid=str(round(1 - ha, 2)), prior_home=str(prior))
+
+
+START = P.ep("2027-01-02T00:00:00+00:00")
+
+
+def test_names_either_way_round():
+    r = P.settled(["Kodai Abe", "Ryusei Hashimoto"], [1., 0.])
+    assert P.did_win("Abe, Kodai", r) == 1 and P.did_win("Ryusei Hashimoto", r) == 0 and P.did_win("Nobody", r) is None
+    assert P.settled(["A", "B"], [.5, .5]) == "void"
+
+
+def test_buys_at_the_next_look_only_if_still_cheap():
+    a = [snap(1, "6-4 0-0", .60, .41), snap(2, "6-4 0-0", .61, .40), snap(3, "6-4 1-0", .8, .21)]
+    b = list(P.signals(a, START))
+    assert len(b) == 1 and b[0]["status"] == "bought" and b[0]["seen"] == .60 and b[0]["price"] == .61 and b[0]["pick"] == "Abe, Kodai"
+    a[1] = snap(2, "6-4 0-0", .63, .38)
+    assert list(P.signals(a, START))[0]["status"] == "gone"
+
+
+def test_no_bet_before_the_start_or_under_even_money():
+    a = [snap(1, "6-4 0-0", .60, .41), snap(2, "6-4 0-0", .60, .41)]
+    assert not list(P.signals(a, P.ep("2027-01-03T00:00:00+00:00")))
+    assert not list(P.signals([snap(1, "4-6 0-0", .05, .96), snap(2, "4-6 0-0", .05, .96)], START))
+
+
+def test_grading_takes_the_fee():
+    b = dict(price=.6, won=1, chance=.7)
+    P.grade(b)
+    assert abs(b["profit"] - (1 - .6 - .0695 * .6 * .4) / .6) < 1e-4
