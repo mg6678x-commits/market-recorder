@@ -1,0 +1,31 @@
+name: tennis-live
+# One-off research: minute-by-minute tennis prices and set end times. No orders, no keys. Started by hand only.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: tennis-live
+jobs:
+  get:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [atp, wta, chm, chw, itfm, itfw]
+    env:
+      DEEP_OUT: /tmp/work
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests numpy
+      - run: python -u research/tennis_live/collect.py ${{ matrix.group }} 300
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-${{ matrix.group }}
+          path: /tmp/work
+          retention-days: 30
