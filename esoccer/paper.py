@@ -1,6 +1,6 @@
 """eSoccer ratings against the real order book, paper only. No orders, no keys.
 Every few minutes: learn from games that just ended, then for games starting in 2-8 minutes write down what each rule would buy.
-Rules frozen Jan 1 2027, 6:45 PM ET, before the first bet:
+Rules frozen Jan 1 2027, 6:20 PM ET, before the first bet (6:25 PM):
   ratings: our chance beats the real price by 4%+ after the fee
   blend:   halfway between our chance and the market's middle price, 2%+ after the fee
 One bet a game per rule (the biggest edge), $5 filled through the offers that are really there, price 8-92c, held to the end.
@@ -167,7 +167,7 @@ class Tracker:
                     print(rule, v["title"][10:], side, ("first", "draw", "second")[w], f"{p:.3f} chance {mc:.3f}", flush=True)
 
     def report(self):
-        out = {"updated": int(time.time()), "since": "2027-01-01T23:45:00+00:00", "looks": self.stats, "games": len(self.seen)}
+        out = {"updated": int(time.time()), "since": "2027-01-01T23:25:00+00:00", "looks": self.stats, "games": len(self.seen)}
         for rule in RULES:
             d = [b for b in self.bets if b["rule"] == rule and b["status"] == "done"]
             s = lambda c: round(sum(float(b[c]) for b in d), 2)
