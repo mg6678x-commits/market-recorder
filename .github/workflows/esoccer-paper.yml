@@ -1,0 +1,27 @@
+name: esoccer-paper
+# eSoccer ratings against the real order book, paper only. No orders, no keys.
+on:
+  schedule:
+    - cron: "52 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: esoccer-paper
+jobs:
+  track:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - run: |
+          git config user.name recorder
+          git config user.email recorder@users.noreply.github.com
+          git pull -q --rebase
+          python -u esoccer/paper.py --minutes 330 --push
