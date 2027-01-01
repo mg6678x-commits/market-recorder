@@ -48,17 +48,17 @@ Record only, no bets. A jump = Kalshi's middle price moves 4c+ within 10 seconds
 | 120 | 107% | 26% | -1.7 (371) |
 | 300 | 100% | 33% | -2.2 (479) |
 
-Cheap offers checked in the real order book: 4638, middle size 0 shares.
+Cheap offers checked in the real order book: 4639, middle size 0 shares.
 
 
-## Would an order get there in time? 1084 cheap prices
+## Would an order get there in time? 1085 cheap prices
 
 Profit = up to 20 shares each, after the fee, judged by Kalshi's price 5 minutes later.
 
 | Seconds after we saw it | Still there (1+ share) | Middle size | Cents a share | Profit if all bought |
 |---|---|---|---|---|
-| 0.1 | 23% | 9 | +1.6 | $+41.02 |
-| 0.6 | 19% | 9 | +1.1 | $+22.87 |
+| 0.1 | 23% | 9 | +1.6 | $+41.25 |
+| 0.6 | 19% | 9 | +1.1 | $+22.92 |
 | 1.1 | 16% | 9 | +0.8 | $+14.76 |
 | 1.6 | 15% | 9 | +1.2 | $+19.73 |
 | 2.6 | 15% | 9 | +1.1 | $+17.80 |
