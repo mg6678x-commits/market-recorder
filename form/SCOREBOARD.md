@@ -51,3 +51,13 @@ No finished bets yet.
 Since Jan 1 2027, 4:00 PM ET. $1 a bet, full fee. 0 signals: 0 finished, 0 open, 0 got away.
 
 No finished bets yet.
+## Ideas on trial
+
+Since Jan 1 2027, 6:00 PM ET. Rules in ideas.py, written down before these matches.
+
+| | Bets | Won | Profit | Return | Range |
+|---|---|---|---|---|---|
+| Second bet on the same player | 0 | | | | |
+| Right after set 1 | 0 | | | | |
+| Close to even odds (-105 to -150) | 0 | | | | |
+| Edge of 8% or more | 0 | | | | |
