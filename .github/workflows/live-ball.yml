@@ -1,0 +1,35 @@
+name: live-ball
+# One-off research: minute-by-minute basketball prices from Kalshi's public history. No orders, no keys. Started by hand only.
+on:
+  workflow_dispatch:
+    inputs:
+      jobs:
+        default: '["KXNCAAMBGAME 1", "KXNCAAMBGAME 2", "KXNCAAWBGAME 1", "KXNCAAWBGAME 2"]'
+permissions:
+  contents: read
+jobs:
+  get:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        job: ${{ fromJSON(inputs.jobs) }}
+    env:
+      DEEP_OUT: /tmp/work
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests numpy
+      - run: |
+          set -- ${{ matrix.job }}
+          python -u research/live_ball/collect.py $1 100 $2 3
+          echo "NAME=$1-$2" >> "$GITHUB_ENV"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ball-${{ env.NAME }}
+          path: /tmp/work
+          retention-days: 30
