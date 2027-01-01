@@ -23,7 +23,9 @@ ALIAS = {"MON": "MTL", "WAS": "WSH", "GS": "GSW", "NO": "NOP", "NY": "NYK", "SA"
 ET = ZoneInfo("America/New_York")
 COLS = {"pairs": ["ts", "market", "ticker", "group", "start", "us_side", "kalshi_side"],
         "quotes": ["ts", "site", "market", "bid", "ask", "bid_qty", "ask_qty"],
-        "offers": ["ts", "market", "ticker", "side", "price", "qty", "fair", "k_bid", "k_ask", "edge"]}
+        "offers": ["ts", "market", "ticker", "side", "price", "qty", "fair", "k_bid", "k_ask", "edge"],
+        "speed": ["id", "ts", "after", "market", "ticker", "side", "step", "seen", "fair", "edge", "best", "qty"]}
+CHECKS, WATCH = (0, .5, 1, 1.5, 2.5), 3  # each cheap price is looked at again this many seconds later; at most 3 new ones a round
 S, KS = requests.Session(), requests.Session()
 
 
@@ -165,6 +167,7 @@ class Lag:
     def __init__(self, folder="data/lag"):
         self.dir, self.buf, self.last, self.pairs, self.quit = folder, {k: [] for k in COLS}, {}, [], False
         self.known, self.offered, self.polls = set(), {}, [0, 0, 0]
+        self.jobs, self.watchers = [], ThreadPoolExecutor(12)
 
     def rebuild(self, p):
         if p:
@@ -207,7 +210,8 @@ class Lag:
         self.polls[0] += 1
         self.polls[1] += not u
         self.polls[2] += not k
-        best = None
+        self.collect()
+        cheap = []
         for slug, tick, *_ in self.pairs:
             if slug in u:
                 self.note(tu, "U", slug, u[slug])
@@ -220,18 +224,50 @@ class Lag:
                 fair = (ka + kb) / 2
                 for side, px, fv in (("YES", a, fair), ("NO", 1 - b, 1 - fair)):
                     e = fv - px - FEE * px * (1 - px) if .02 < px < .98 else -1
-                    if e >= .01 and time.time() - self.offered.get((slug, side), 0) > 5 and (best is None or e > best[0]):
-                        best = (e, slug, tick, side, px, fv, kb, ka)
-        if best:  # one size check per round keeps us inside their limits
-            e, slug, tick, side, px, fv, kb, ka = best
-            self.offered[slug, side] = time.time()
+                    if e >= .01 and time.time() - self.offered.get((slug, side), 0) > 5:
+                        cheap.append((e, slug, tick, side, px, fv, kb, ka))
+        for c in sorted(cheap, reverse=True)[:WATCH]:  # a few per round keeps us inside their limits
+            self.offered[c[1], c[3]] = time.time()
+            self.jobs.append(self.watchers.submit(self.watch, time.time(), *c))
+
+    def watch(self, t0, e, slug, tick, side, px, fv, kb, ka):
+        """Could an order still have bought it? Looks at the real order book now and a few more times."""
+        rows, first = [], None
+        for n, after in enumerate(CHECKS):
+            if t0 + after < time.time() - .4:  # too late for this one
+                continue
+            time.sleep(max(0, t0 + after - time.time()))
             d = get(S, U, f"markets/{slug}/book", tries=1, _=time.time_ns())
-            md = (d or {}).get("marketData") or {}
+            if not d:
+                continue
+            md = d.get("marketData") or {}
             lv = [(float(x["px"]["value"]), float(x["qty"])) for x in (md.get("offers" if side == "YES" else "bids") or [])]
             lv = [(p if side == "YES" else 1 - p, q) for p, q in lv]
             real = min((p for p, _ in lv), default=float("nan"))
-            qty = sum(q for p, q in lv if p <= px + 1e-9)
-            self.buf["offers"].append([round(time.time(), 2), slug, tick, side, f"{real:.4g}", qty, f"{fv:.4g}", kb, ka, round(e, 4)])
+            qty = round(sum(q for p, q in lv if p <= px + 1e-9), 2)
+            now = time.time()
+            rows.append([f"{t0:.2f}-{slug}-{side}", round(now, 2), round(now - t0, 2), slug, tick, side, n, f"{px:.4g}", f"{fv:.4g}", round(e, 4), f"{real:.4g}", qty])
+            first = first or [round(now, 2), slug, tick, side, f"{real:.4g}", qty, f"{fv:.4g}", kb, ka, round(e, 4)]
+            if qty < 1:  # gone (or only crumbs): no need to keep asking
+                break
+        return first, rows
+
+    def collect(self, wait=False):
+        """Finished checks go into the save buffers from the main loop only."""
+        left = []
+        for j in self.jobs:
+            if not (j.done() or wait):
+                left.append(j)
+                continue
+            try:
+                first, rows = j.result(timeout=10)
+            except Exception as x:
+                log("check failed:", repr(x)[:120])
+                continue
+            if first:
+                self.buf["offers"].append(first)
+            self.buf["speed"] += rows
+        self.jobs = left
 
     def save(self):
         stamp, n = f"{datetime.now(timezone.utc):%Y-%m-%d_%H%M%S}", {}
@@ -285,6 +321,7 @@ class Lag:
                     ns = time.time() + SAVE
                     self.save()
                 time.sleep(max(.05, t + EVERY - time.time()))
+        self.collect(wait=True)
         self.save()
 
 

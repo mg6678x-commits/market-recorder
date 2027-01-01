@@ -77,6 +77,28 @@ def report(folder="data/lag"):
     if len(O):
         O = O[(O.qty > 0) & (O.price > 0)]
         out.append(f"\nCheap offers checked in the real order book: {len(O)}, middle size {O.qty.median():.0f} shares.\n")
+    out.append(speed(folder))
+    return "\n".join(out) + "\n"
+
+
+def speed(folder):
+    """Would a real order have got there in time? Each cheap price is looked at again within about 2.5 seconds."""
+    W, Q = load("speed", folder), load("quotes", folder)
+    if W.empty:
+        return ""
+    K = {m: (g.ts.values, ((g.bid + g.ask) / 2).values) for m, g in Q[Q.site == "K"].sort_values("ts").groupby("market")}
+    v = np.array([float(at(*K[m], t + 300)) if m in K else np.nan for m, t in zip(W.market, W.ts)])
+    W["gain"] = 100 * (np.where(W.side == "YES", v, 1 - v) - W.seen - FEE * W.seen * (1 - W.seen))
+    W["q"] = W.qty.clip(upper=20)
+    gone = W[W.qty < 1].groupby("id").step.min()
+    n = W.id.nunique()
+    out = [f"\n## Would an order get there in time? {n} cheap prices\n\nProfit = up to 20 shares each, after the fee, judged by Kalshi's price 5 minutes later.\n",
+           "| Seconds after we saw it | Still there (1+ share) | Middle size | Cents a share | Profit if all bought |", "|---|---|---|---|---|"]
+    for k, g in W.groupby("step"):
+        h = g[(g.qty >= 1) & g.gain.notna()]
+        known = max(1, len(g) + int((gone < k).sum()))  # a check that got no answer isn't counted either way
+        out.append(f"| {g.after.median():.1f} | {100 * (g.qty >= 1).sum() / known:.0f}% | {h.qty.median() if len(h) else 0:.0f} | "
+                   f"{(h.gain * h.q).sum() / max(1e-9, h.q.sum()):+.1f} | ${(h.gain * h.q).sum() / 100:+.2f} |")
     return "\n".join(out) + "\n"
 
 
