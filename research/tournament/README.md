@@ -1,6 +1,6 @@
 # Model tournament on Kalshi data (Dec 31 2026)
 
-13 models and about 20 hand-made rules, 17,736 settings, 6 arenas, Nov 17 - Dec 31 2026. Learned on the first half of the days,
+14 models and about 20 hand-made rules, 17,880 settings, 6 arenas, Nov 17 - Dec 31 2026. Learned on the first half of the days,
 picked on the next fifth, scored on the last 30%. Full fees.
 
 Clues beyond the market price: real coin prices, realised and options-implied volatility, volume, buyer/seller flow, funding, fear & greed,
@@ -9,7 +9,7 @@ tennis fatigue, form, level, round, head-to-head, betting volume.
 
 | Arena | 30 best settings when picked | Same settings on new dates |
 |---|---|---|
-| Tennis | +8.4% | -0.8% |
+| Tennis | +7.1% | +0.2% |
 | US sports | +6.9% | -4.6% |
 | Every other market type | +3.1% | -5.3% |
 | Metals, energy, currencies, bonds (15 min) | +4.2% | -2.6% |
