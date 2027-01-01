@@ -6,24 +6,25 @@ Since 2026-12-31T22:11+00:00. 5 shares per offer, no fee, held to the end.
 
 | Coin | Offers | Fills | Shares | Profit | Per share | Range by market |
 |---|---|---|---|---|---|---|
-| all | 129 | 34 | 145 | -15.46 | -10.7c | -23.7c to +3.9c |
-| doge | 58 | 17 | 73 | -3.27 | -4.5c | too few yet |
-| zec | 67 | 15 | 62 | -11.54 | -18.8c | too few yet |
+| all | 163 | 43 | 179 | -14.25 | -7.9c | -20.5c to +4.9c |
+| doge | 73 | 19 | 83 | +1.23 | +1.5c | too few yet |
+| zec | 83 | 21 | 81 | -17.53 | -21.7c | too few yet |
+| bnb | 1 | 0 | 0 | +0.00 | +0.0c | too few yet |
 | sol | 1 | 0 | 0 | +0.00 | +0.0c | too few yet |
-| xrp | 3 | 2 | 10 | -0.65 | -6.5c | too few yet |
+| xrp | 5 | 3 | 15 | +2.05 | +13.7c | too few yet |
 
 ## Gap 5-10c: only for comparison
 
 | Coin | Offers | Fills | Shares | Profit | Per share | Range by market |
 |---|---|---|---|---|---|---|
-| all | 1276 | 571 | 2600 | -135.93 | -5.2c | -6.9c to -3.6c |
-| doge | 227 | 84 | 394 | -39.47 | -10.0c | -15.9c to -5.6c |
-| zec | 223 | 92 | 380 | -22.17 | -5.8c | -11.4c to -0.0c |
-| bnb | 231 | 98 | 452 | -26.32 | -5.8c | -8.7c to -2.9c |
-| hype | 228 | 92 | 455 | -24.76 | -5.4c | -8.8c to -2.8c |
-| eth | 123 | 64 | 294 | +0.03 | +0.0c | too few yet |
-| sol | 102 | 64 | 288 | -8.22 | -2.9c | -8.9c to +3.3c |
-| xrp | 142 | 77 | 337 | -15.02 | -4.5c | -9.0c to -0.0c |
+| all | 1553 | 716 | 3261 | -148.01 | -4.5c | -6.1c to -3.2c |
+| doge | 291 | 108 | 499 | -44.59 | -8.9c | -13.3c to -5.3c |
+| zec | 270 | 111 | 461 | -22.42 | -4.9c | -9.6c to -0.4c |
+| bnb | 278 | 123 | 568 | -31.74 | -5.6c | -7.9c to -3.4c |
+| hype | 270 | 117 | 572 | -27.06 | -4.7c | -7.6c to -2.4c |
+| eth | 152 | 81 | 380 | +1.08 | +0.3c | -2.2c to +2.6c |
+| sol | 123 | 82 | 366 | -5.66 | -1.5c | -7.3c to +4.8c |
+| xrp | 169 | 94 | 415 | -17.63 | -4.3c | -8.0c to -0.3c |
 
-Wide fills by how they happened: traded 10 (+3.8c a share), crossed 24 (-14.7c a share).
+Wide fills by how they happened: traded 14 (-1.7c a share), crossed 29 (-9.8c a share).
 Looks that got no answer: 0.0%.
