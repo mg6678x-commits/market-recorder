@@ -22,7 +22,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install requests
-      - run: python -u research/deep/collect.py ${{ matrix.group }} 300
+      - run: python -u research/deep/collect.py ${{ matrix.group }} 180
       - uses: actions/upload-artifact@v4
         if: always()
         with:
