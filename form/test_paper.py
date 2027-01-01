@@ -62,3 +62,12 @@ def test_unchanged_price_counts_as_still_there():
     assert not P.unchanged(dict(hit), 1400, [1000, 1400])              # recorder silent: we don't know
     h = dict(hit)
     assert P.unchanged(h, 1400, [1000, 1065, 1400]) and h["price"] == .6 and h["status"] == "bought"
+
+
+def test_time_away_skips_the_current_event():
+    day = 86400.0
+    p = P.rust.Played([], {"ann bo": [20700.0, 20741.0, 20742.0], "cy di": [20741.5]})
+    assert abs(p.away("Bo, Ann", 20743 * day) - 41) < 1e-6            # last event ended day 20700, this one began day 20741
+    assert p.away("Cy Di", 20743 * day) is None and p.away("New Player", 20743 * day) is None
+    assert p.rusty_opponent(dict(match="Cy Di vs Ann Bo", pick="Cy Di"), 20743 * day)
+    assert not p.rusty_opponent(dict(match="Cy Di vs Ann Bo", pick="Ann Bo"), 20743 * day)

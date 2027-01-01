@@ -12,6 +12,8 @@ courts we know are hard (bigger events), and only when the edge is 5-8%.
 events, and bets made in set 3. It's a filter on the same bets, added Jan 1, 4:30 PM ET.
 "Our own data" is the same rule from 5:00 PM ET with the model taught only on matches our own bot recorded (own.py, settings locked
 in own.json), so it doesn't depend on anyone else's database.
+"Opponent back from a break" is the locked version's bets where the other player hadn't played an event for 25-60 days (rust.py),
+counted from Jan 1, 5:30 PM ET.
   python form/paper.py            update everything
   python form/paper.py 2026-12-13 test run from that day, prints only"""
 import bisect, csv, io, json, os, random, re, sys, time, unicodedata
@@ -22,9 +24,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import court
 import own
+import rust
 from model import Model
 RAW = "https://raw.githubusercontent.com/mg6678x-commits/tennis-bot/main/data/snapshots_{}.csv"
 START, EDGE, LOW, HIGH, SLIP, SPREAD = "2027-01-01T18:30:00+00:00", .05, .5, .95, .0101, .12
+START5 = "2027-01-01T22:30:00+00:00"
 START4 = "2027-01-01T22:00:00+00:00"
 START3, EDGE_MAX = "2027-01-01T21:00:00+00:00", .08
 START2, STATS = "2027-01-01T19:00:00+00:00", "https://stats.tennismylife.org/data/"
@@ -285,7 +289,7 @@ def main():
         for slug, v in pickle.load(open("/tmp/tb/settle.pkl", "rb")).items():
             truth[slug] = settled(*v[:2]) if v[2] else None
     L = update(None if test else f"{HERE}/bets.csv", rows, start, lambda r: None, truth)
-    C = K = Z = O = OZ = None
+    C = K = Z = O = OZ = B = None
     try:
         O = update(None if test else f"{HERE}/bets_own.csv", rows, begin or ep(START4), own_models(), truth)
     except (Exception, SystemExit) as e:
@@ -297,6 +301,11 @@ def main():
     except (Exception, SystemExit) as e:
         print("lessons version skipped this time:", repr(e)[:200])
     try:
+        played = rust.Played(csv.DictReader(io.StringIO(get(RAW.replace("snapshots_{}", "results")).text)))
+        B = [r for r in L if ep(r["time_utc"]) >= (begin or ep(START5)) and played.rusty_opponent(r, ep(r["time_utc"]))]
+    except (Exception, SystemExit) as e:
+        print("break version skipped this time:", repr(e)[:200])
+    try:
         pick_model, is_hard = courts({r["slug"] for r in rows})
         C = update(None if test else f"{HERE}/bets_court.csv", rows, start2, pick_model, truth)
         K = update(None if test else f"{HERE}/bets_picky.csv", rows, begin or ep(START3), lambda r: None, truth, lambda r, side, edge: after_set_1(r, side, edge) and is_hard(r))
@@ -304,7 +313,7 @@ def main():
         print("extra versions skipped this time:", repr(e)[:200])
     done = lambda R: [r for r in R if r["status"] == "bought" and r.get("won") is not None]
     out = ["# New tennis model (paper, no orders)", ""]
-    for name, R, since in (("Locked version", L, "1:30 PM"), ("Lessons from the first bot: no W15, W35 or set 3", Z, "1:30 PM"), ("Taught on our own data", O, "5:00 PM"), ("Our own data, no W15, W35 or set 3", OZ, "5:00 PM"), ("With court speed", C, "2:00 PM"), ("Picky: hard court, set-1 winner, 5-8% edge", K, "4:00 PM")):
+    for name, R, since in (("Locked version", L, "1:30 PM"), ("Lessons from the first bot: no W15, W35 or set 3", Z, "1:30 PM"), ("Opponent back from a 4-8 week break", B, "5:30 PM"), ("Taught on our own data", O, "5:00 PM"), ("Our own data, no W15, W35 or set 3", OZ, "5:00 PM"), ("With court speed", C, "2:00 PM"), ("Picky: hard court, set-1 winner, 5-8% edge", K, "4:00 PM")):
         if R is None:
             continue
         D = done(R)
@@ -325,7 +334,7 @@ def main():
         json.dump(dict(updated=int(time.time()), since=START, signals=len(L), **part(D), staked=len(D), range=spread(D),
                        conf=round(sum(r["profit_conf"] for r in D), 2), conf_staked=round(sum(r["size_conf"] for r in D), 2),
                        men=part([r for r in D if r["tour"] == "men"]), women=part([r for r in D if r["tour"] == "women"]), dogs=part([r for r in D if r["group"] == "underdog ahead"]),
-                       court=part(done(C)) if C is not None else None, picky=part(done(K)) if K is not None else None, lessons=part(done(Z)) if Z is not None else None, own=part(done(O)) if O is not None else None, own_lessons=part(done(OZ)) if OZ is not None else None, fills=[row(r) for r in D[-1500:]], open=[row(r) for r in live]), f)
+                       court=part(done(C)) if C is not None else None, picky=part(done(K)) if K is not None else None, lessons=part(done(Z)) if Z is not None else None, rust=part(done(B)) if B is not None else None, own=part(done(O)) if O is not None else None, own_lessons=part(done(OZ)) if OZ is not None else None, fills=[row(r) for r in D[-1500:]], open=[row(r) for r in live]), f)
 
 
 if __name__ == "__main__":
