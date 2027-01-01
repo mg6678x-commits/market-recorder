@@ -329,10 +329,9 @@ def main():
         f.write("\n".join(out) + "\n")
     D, live = done(L), [r for r in L if r["status"] == "bought" and r.get("won") is None]
     row = lambda r: dict(time_utc=r["time_utc"], coin=r["pick"], side="to win", price=r["price"], won=r.get("won"), profit=r.get("profit"), chance=r["chance"])
-    part = lambda k: dict(bets=len(k), profit=round(sum(r["profit"] for r in k), 2), won=sum(r["won"] for r in k))
+    part = lambda k: dict(bets=len(k), profit=round(sum(r["profit"] for r in k), 2), won=sum(r["won"] for r in k), conf=round(sum(r["profit_conf"] for r in k), 2), conf_staked=round(sum(r["size_conf"] for r in k), 2))
     with open(f"{HERE}/app.json", "w") as f:
         json.dump(dict(updated=int(time.time()), since=START, signals=len(L), **part(D), staked=len(D), range=spread(D),
-                       conf=round(sum(r["profit_conf"] for r in D), 2), conf_staked=round(sum(r["size_conf"] for r in D), 2),
                        men=part([r for r in D if r["tour"] == "men"]), women=part([r for r in D if r["tour"] == "women"]), dogs=part([r for r in D if r["group"] == "underdog ahead"]),
                        court=part(done(C)) if C is not None else None, picky=part(done(K)) if K is not None else None, lessons=part(done(Z)) if Z is not None else None, rust=part(done(B)) if B is not None else None, own=part(done(O)) if O is not None else None, own_lessons=part(done(OZ)) if OZ is not None else None, fills=[row(r) for r in D[-1500:]], open=[row(r) for r in live]), f)
 
