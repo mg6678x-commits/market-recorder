@@ -14,7 +14,7 @@ events, and bets made in set 3. It's a filter on the same bets, added Jan 1, 4:3
 in own.json), so it doesn't depend on anyone else's database.
   python form/paper.py            update everything
   python form/paper.py 2026-12-13 test run from that day, prints only"""
-import csv, io, json, os, random, re, sys, time, unicodedata
+import bisect, csv, io, json, os, random, re, sys, time, unicodedata
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 import requests
@@ -71,11 +71,24 @@ def after_set_1(r, side, edge):
     return over and (a > b) == (side == "h") and edge <= EDGE_MAX
 
 
+def unchanged(hit, t, looks):
+    """A row is only saved when something changed. If the recorder looked again 50-100 seconds after the signal and saved nothing
+    for this match, the price was still there, so the bet is bought at the price seen (fixed Jan 1, 5 PM ET; before that, such bets
+    were judged by the next change, however much later it came)."""
+    i = bisect.bisect_right(looks, hit["t"] + 50)
+    if t - hit["t"] > 100 and i < len(looks) and looks[i] <= hit["t"] + 100:
+        hit.update(price=hit["seen"], status="bought")
+        return True
+    return False
+
+
 def signals(rows, start, pick_model=lambda r: None, allow=lambda r, side, edge: True):
     """First signal of each match, then what the next look would have cost."""
-    by = {}
+    by, looks = {}, set()
     for r in rows:
         by.setdefault(r["slug"], []).append(r)
+        looks.add(ep(r["time_utc"]))
+    looks = sorted(looks)
     for slug, g in by.items():
         g.sort(key=lambda r: r["time_utc"])
         hit = None
@@ -85,7 +98,9 @@ def signals(rows, start, pick_model=lambda r: None, allow=lambda r, side, edge: 
             except ValueError:
                 continue
             if hit:
-                if t <= hit["t"]:
+                if t <= hit["t"] or unchanged(hit, t, looks):
+                    if hit["status"] == "bought":
+                        break
                     continue
                 now = q[hit["side"]][1] if t - hit["t"] < 600 else None
                 hit.update(price=now, status="bought" if now is not None and now <= hit["seen"] + SLIP and now >= .03 else "gone")
@@ -103,6 +118,8 @@ def signals(rows, start, pick_model=lambda r: None, allow=lambda r, side, edge: 
                                tour=r["tour"], group="underdog ahead" if p < .45 else "favorite" if p > .55 else "even match", score=r["score"], prior=round(p, 3), seen=a, chance=round(c, 4), edge=round(c - a - fee(a), 4), status="wait", price=None)
                     break
         if hit:
+            if hit["status"] == "wait":
+                unchanged(hit, 9e9, looks)          # no newer row for this match yet
             if hit["status"] == "wait" and time.time() - hit["t"] > 3600:
                 hit["status"] = "gone"
             yield hit

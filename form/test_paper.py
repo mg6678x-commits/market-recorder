@@ -54,3 +54,11 @@ def test_own_model_is_used_for_its_group():
     assert a.sig > b.sig and pick(dict(tour="?", slug="itf-a-b")) is None
     assert P.chance("men", .5, "6-3", a) > P.chance("men", .5, "6-3", b) > P.chance("men", .5, "6-3")
     assert P.own.sets("6-3 4-6") == [(6, 3), (4, 6)] and P.own.sets("6-3 2-1") is None and P.own.sets("6-5 6-3") is None
+
+
+def test_unchanged_price_counts_as_still_there():
+    hit = dict(t=1000.0, seen=.6, status="wait", price=None)
+    assert not P.unchanged(dict(hit), 1064, [1000, 1064])              # the match itself was saved a minute later: judge that row
+    assert not P.unchanged(dict(hit), 1400, [1000, 1400])              # recorder silent: we don't know
+    h = dict(hit)
+    assert P.unchanged(h, 1400, [1000, 1065, 1400]) and h["price"] == .6 and h["status"] == "bought"
