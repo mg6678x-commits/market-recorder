@@ -46,3 +46,11 @@ def test_lessons_drop_the_three_weak_spots():
     r = lambda s: dict(score=s)
     assert P.keeps_lessons(r("6-4 2-1"), "M15") and P.keeps_lessons(r("3-2"), "") and P.keeps_lessons(r("6-4 2-1"), "W50")
     assert not P.keeps_lessons(r("6-4 2-1"), "W15") and not P.keeps_lessons(r("3-2"), "W35") and not P.keeps_lessons(r("6-4 2-6 1-0"), "M25")
+
+
+def test_own_model_is_used_for_its_group():
+    pick = P.own_models()
+    a, b = pick(dict(tour="men", slug="utr-a-b")), pick(dict(tour="men", slug="itf-a-b"))
+    assert a.sig > b.sig and pick(dict(tour="?", slug="itf-a-b")) is None
+    assert P.chance("men", .5, "6-3", a) > P.chance("men", .5, "6-3", b) > P.chance("men", .5, "6-3")
+    assert P.own.sets("6-3 4-6") == [(6, 3), (4, 6)] and P.own.sets("6-3 2-1") is None and P.own.sets("6-5 6-3") is None
