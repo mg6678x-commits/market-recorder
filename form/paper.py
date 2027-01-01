@@ -1,0 +1,201 @@
+"""New tennis model, paper only. No orders, no keys.
+Reads the live scores and prices the tennis bot saves, and keeps score of what this model would have bet.
+Rules frozen Jan 1 2027, 1:30 PM ET, so every match after that is a real test:
+  - the model learns each player's level today from the score (trained on 2023-25 results only)
+  - first time in a match a side priced 50-95c has a 5%+ edge after the fee
+  - bought at the next look (usually a minute later), only if it costs no more than 1c extra; otherwise it's a miss
+  - one $1 bet a match, held to the end
+  python form/paper.py            update everything
+  python form/paper.py 2026-12-13 test run from that day, prints only"""
+import csv, io, json, os, random, re, sys, time, unicodedata
+from datetime import datetime, timedelta, timezone
+import requests
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from model import Model
+RAW = "https://raw.githubusercontent.com/mg6678x-commits/tennis-bot/main/data/snapshots_{}.csv"
+START, EDGE, LOW, HIGH, SLIP, SPREAD = "2027-01-01T18:30:00+00:00", .05, .5, .95, .0101, .12
+MODELS = {"men": Model(.62, .055), "women": Model(.56, .055)}
+COLS = ["time_utc", "slug", "match", "pick", "level", "tour", "group", "score", "prior", "seen", "price", "chance", "edge", "status", "won", "profit", "size_conf", "profit_conf"]
+fee = lambda p: .0695 * p * (1 - p)
+ep = lambda s: datetime.fromisoformat(s).timestamp()
+words = lambda s: set(re.sub(r"[^a-z ]", " ", unicodedata.normalize("NFKD", str(s)).encode("ascii", "ignore").decode().lower()).split())
+
+
+def get(url, **q):
+    for i in range(5):
+        try:
+            r = requests.get(url, params=q, timeout=40)
+            if r.status_code == 200:
+                return r
+            if r.status_code == 404:
+                return None
+        except requests.RequestException:
+            pass
+        time.sleep(2 + 4 * i)
+    raise SystemExit("can't reach " + url)          # a failed read must not look like "no matches"
+
+
+def chance(tour, prior, score, memo={}):
+    """Player 1's chance, or None if the score can't be read."""
+    k = (tour, round(prior, 3), score)
+    if k not in memo:
+        z = [(int(a), int(b)) for a, b in re.findall(r"(\d+)-(\d+)", score)][:3]
+        done = [s for s in z if (max(s) >= 6 and abs(s[0] - s[1]) >= 2) or max(s) == 7]
+        cur = z[-1] if len(z) > len(done) else (0, 0)
+        ok = tour in MODELS and sum(cur) + len(done) > 0 and max(cur) <= 6 and len(done) < 3 and len(z) - len(done) <= 1
+        memo[k] = MODELS[tour].chance(min(max(prior, .03), .97), done, cur) if ok else None
+    return memo[k]
+
+
+def signals(rows, start):
+    """First signal of each match, then what the next look would have cost."""
+    by = {}
+    for r in rows:
+        by.setdefault(r["slug"], []).append(r)
+    for slug, g in by.items():
+        g.sort(key=lambda r: r["time_utc"])
+        hit = None
+        for r in g:
+            try:
+                t, q = ep(r["time_utc"]), dict(h=(float(r["home_bid"]), float(r["home_ask"])), a=(float(r["away_bid"]), float(r["away_ask"])))
+            except ValueError:
+                continue
+            if hit:
+                if t <= hit["t"]:
+                    continue
+                now = q[hit["side"]][1] if t - hit["t"] < 600 else None
+                hit.update(price=now, status="bought" if now is not None and now <= hit["seen"] + SLIP and now >= .03 else "gone")
+                break
+            if not r["prior_home"] or t < start:
+                continue
+            f = chance(r["tour"], float(r["prior_home"]), r["score"])
+            if f is None:
+                continue
+            for side, c in (("h", f), ("a", 1 - f)):
+                b, a = q[side]
+                if LOW <= a <= HIGH and b >= .01 and 0 <= a - b <= SPREAD and c - a - fee(a) > EDGE:
+                    p = float(r["prior_home"]) if side == "h" else 1 - float(r["prior_home"])
+                    hit = dict(t=t, side=side, time_utc=r["time_utc"], slug=slug, match=f"{r['home']} vs {r['away']}", pick=r["home"] if side == "h" else r["away"], level=slug.split("-")[0],
+                               tour=r["tour"], group="underdog ahead" if p < .45 else "favorite" if p > .55 else "even match", score=r["score"], prior=round(p, 3), seen=a, chance=round(c, 4), edge=round(c - a - fee(a), 4), status="wait", price=None)
+                    break
+        if hit:
+            if hit["status"] == "wait" and time.time() - hit["t"] > 3600:
+                hit["status"] = "gone"
+            yield hit
+
+
+def result(slug, pick):
+    """1 or 0 once Polymarket has settled the match, 'void' if it was refunded, None before that."""
+    d = get("https://gamma-api.polymarket.com/events", slug=slug)
+    js = lambda v: json.loads(v) if isinstance(v, str) else v
+    for m in ((d.json() if d else None) or [{}])[0].get("markets", []):
+        if (m.get("sportsMarketType") or "").lower() == "moneyline" and m.get("closed"):
+            o, p = js(m["outcomes"]), [float(x) for x in js(m["outcomePrices"])]
+            if max(p) < .99:
+                return "void"
+            hits = [len(words(x) & words(pick)) for x in o]
+            return None if hits[0] == hits[1] else int(hits.index(max(hits)) == p.index(max(p)))
+
+
+def grade(b):
+    p = b["price"]
+    per = (b["won"] - p - fee(p)) / p
+    size = min(3, max(.25, (b["chance"] - p - fee(p)) / (1 - p) / .25))
+    b.update(profit=round(per, 4), size_conf=round(size, 2), profit_conf=round(per * size, 4))
+
+
+def spread(rows):
+    g = {}
+    for r in rows:
+        g.setdefault(r["time_utc"][:10], []).append(float(r["profit"]))
+    if len(g) < 5:
+        return "too few days yet"
+    g, rnd, z = list(g.values()), random.Random(1), []
+    for _ in range(1000):
+        s = [x for _ in g for x in rnd.choice(g)]
+        z.append(100 * sum(s) / len(s))
+    z.sort()
+    return f"{z[50]:+.0f}% to {z[950]:+.0f}%"
+
+
+def table(B):
+    out = ["| | Bets | Won | Avg price | Profit | Return | Range |", "|---|---|---|---|---|---|---|"]
+    for n, k in [("all", lambda r: 1)] + [(v, lambda r, v=v, c=c: r[c] == v) for c, v in (("tour", "men"), ("tour", "women"), ("group", "underdog ahead"), ("group", "even match"), ("group", "favorite"), ("level", "itf"), ("level", "utr"), ("level", "atp"), ("level", "wta"))]:
+        g = [r for r in B if k(r)]
+        if g:
+            pl = sum(float(r["profit"]) for r in g)
+            out.append(f"| {n} | {len(g)} | {100 * sum(float(r['won']) for r in g) / len(g):.0f}% | {sum(float(r['price']) for r in g) / len(g):.2f} | {pl:+.2f} | {100 * pl / len(g):+.1f}% | {spread(g)} |")
+    return out
+
+
+def days(a):
+    d, out = datetime.fromtimestamp(a, timezone.utc).date(), []
+    while d <= datetime.now(timezone.utc).date():
+        x = get(RAW.format(d), _=int(time.time()))
+        out += list(csv.DictReader(io.StringIO(x.text))) if x else []
+        d += timedelta(days=1)
+    return out
+
+
+def main():
+    test = len(sys.argv) > 1
+    start = ep(sys.argv[1] + "T00:00:00+00:00") if test else ep(START)
+    path, old = f"{HERE}/bets.csv", []
+    if not test and os.path.exists(path):
+        with open(path, newline="") as f:
+            old = list(csv.DictReader(f))
+    for r in old:
+        for k in ("prior", "seen", "price", "chance", "edge", "won", "profit", "size_conf", "profit_conf"):
+            r[k] = float(r[k]) if r[k] not in ("", None) else None
+    final = {r["slug"]: r for r in old if r["status"] in ("gone", "void") or r["won"] is not None}
+    B = dict(final)
+    for s in signals(days(max(start, time.time() - 3 * 86400) if not test else start), start):
+        if s["slug"] not in final:
+            B[s["slug"]] = s
+    for s in old:                                   # older open ones stay until they settle
+        B.setdefault(s["slug"], s)
+    truth = {}
+    if test and os.path.exists("/tmp/tb/settle.pkl"):
+        import pickle
+        truth = pickle.load(open("/tmp/tb/settle.pkl", "rb"))
+    for b in B.values():
+        if b["status"] != "bought" or b.get("won") is not None:
+            continue
+        if b["slug"] in truth:
+            o, p = truth[b["slug"]][:2]
+            h = [len(words(x) & words(b["pick"])) for x in o]
+            w = "void" if max(p) < .99 else None if h[0] == h[1] else int(h.index(max(h)) == p.index(max(p)))
+        else:
+            w = result(b["slug"], b["pick"])
+        if w == "void":
+            b["status"] = "void"
+        elif w is not None:
+            b["won"] = w
+            grade(b)
+    rows = sorted(B.values(), key=lambda r: r["time_utc"])
+    D = [r for r in rows if r["status"] == "bought" and r.get("won") is not None]
+    gone, live = [r for r in rows if r["status"] == "gone"], [r for r in rows if r["status"] in ("bought", "wait") and r.get("won") is None]
+    conf, staked = sum(r["profit_conf"] for r in D), sum(r["size_conf"] for r in D)
+    out = ["# New tennis model (paper, no orders)", "", f"Since {'test run ' + sys.argv[1] if test else 'Jan 1 2027, 1:30 PM ET'}. $1 a bet, full fee. {len(rows)} signals: {len(D)} finished, {len(live)} open, {len(gone)} got away.", ""] + (table(D) if D else ["No finished bets yet."])
+    if D:
+        out += ["", f"Same bets sized by confidence: {conf:+.2f} on ${staked:.0f} ({100 * conf / staked:+.1f}%)."]
+    if test:
+        return print("\n".join(out))
+    with open(path, "w", newline="") as f:
+        w = csv.DictWriter(f, COLS, extrasaction="ignore")
+        w.writeheader()
+        w.writerows(rows)
+    with open(f"{HERE}/SCOREBOARD.md", "w") as f:
+        f.write("\n".join(out) + "\n")
+    row = lambda r: dict(time_utc=r["time_utc"], coin=r["pick"], side="to win", price=r["price"], won=r.get("won"), profit=r.get("profit"), chance=r["chance"])
+    part = lambda k: dict(bets=len(k), profit=round(sum(r["profit"] for r in k), 2), won=sum(r["won"] for r in k))
+    with open(f"{HERE}/app.json", "w") as f:
+        json.dump(dict(updated=int(time.time()), since=START, signals=len(rows), bets=len(D), won=sum(r["won"] for r in D), profit=round(sum(r["profit"] for r in D), 2), staked=len(D), range=spread(D), conf=round(conf, 2), conf_staked=round(staked, 2),
+                       men=part([r for r in D if r["tour"] == "men"]), women=part([r for r in D if r["tour"] == "women"]), dogs=part([r for r in D if r["group"] == "underdog ahead"]),
+                       fills=[row(r) for r in D[-1500:]], open=[row(r) for r in live if r["status"] == "bought"]), f)
+    print("\n".join(out))
+
+
+if __name__ == "__main__":
+    main()

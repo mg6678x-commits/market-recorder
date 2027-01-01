@@ -1,0 +1,31 @@
+name: form-paper
+# New tennis model, paper only: reads saved scores and prices, keeps score. No orders, no keys.
+on:
+  schedule:
+    - cron: "17,47 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: form-paper
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests numpy
+      - run: python form/paper.py
+      - run: |
+          git config user.name recorder
+          git config user.email recorder@users.noreply.github.com
+          git add form
+          git diff --cached --quiet && exit 0
+          git commit -qm "new tennis model (paper): save"
+          for i in 1 2 3 4 5 6; do git push -q && exit 0; sleep $((RANDOM % 6 + 1)); git pull -q --rebase; done
+          exit 1
