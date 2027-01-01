@@ -3,20 +3,20 @@
 Record only, no bets. A jump = Kalshi's middle price moves 4c+ within 10 seconds.
 
 
-## Weather: 105 jumps in 33 markets
+## Weather: 109 jumps in 33 markets
 
 | Seconds after | Polymarket US has moved | Still 1c+ cheap after fees | Avg result if bought then (c per share, vs Kalshi 5 min later) |
 |---|---|---|---|
-| 1 | 46% | 14% | +2.5 (15) |
-| 2 | 46% | 14% | +2.4 (15) |
-| 5 | 85% | 6% | +3.7 (6) |
-| 10 | 92% | 4% | +3.6 (4) |
-| 20 | 97% | 7% | +2.2 (7) |
+| 1 | 48% | 14% | +2.5 (15) |
+| 2 | 48% | 14% | +2.4 (15) |
+| 5 | 86% | 6% | +3.7 (6) |
+| 10 | 93% | 4% | +3.6 (4) |
+| 20 | 97% | 6% | +2.2 (7) |
 | 30 | 98% | 5% | +2.4 (5) |
-| 45 | 100% | 5% | +2.4 (5) |
-| 60 | 103% | 4% | -1.8 (4) |
-| 120 | 106% | 3% | -3.0 (3) |
-| 300 | 102% | 6% | -2.4 (6) |
+| 45 | 99% | 6% | -1.5 (6) |
+| 60 | 101% | 5% | -4.0 (5) |
+| 120 | 106% | 4% | -4.5 (4) |
+| 300 | 99% | 6% | -2.8 (7) |
 
 ## Tennis: 457 jumps in 31 markets
 
@@ -33,33 +33,33 @@ Record only, no bets. A jump = Kalshi's middle price moves 4c+ within 10 seconds
 | 120 | 104% | 31% | -2.9 (141) |
 | 300 | 96% | 37% | -2.0 (170) |
 
-## Other live games: 1629 jumps in 123 markets
+## Other live games: 1638 jumps in 128 markets
 
 | Seconds after | Polymarket US has moved | Still 1c+ cheap after fees | Avg result if bought then (c per share, vs Kalshi 5 min later) |
 |---|---|---|---|
-| 1 | 61% | 26% | +4.1 (425) |
-| 2 | 63% | 25% | +4.2 (403) |
+| 1 | 61% | 26% | +4.2 (427) |
+| 2 | 63% | 25% | +4.2 (405) |
 | 5 | 107% | 1% | +1.0 (17) |
 | 10 | 110% | 2% | -6.4 (39) |
 | 20 | 110% | 7% | -3.6 (114) |
 | 30 | 110% | 12% | -2.2 (202) |
 | 45 | 109% | 17% | -2.8 (273) |
-| 60 | 110% | 20% | -2.9 (320) |
-| 120 | 107% | 26% | -1.9 (419) |
-| 300 | 98% | 34% | -2.1 (547) |
+| 60 | 110% | 20% | -2.9 (321) |
+| 120 | 107% | 26% | -1.9 (420) |
+| 300 | 98% | 34% | -2.1 (550) |
 
-Cheap offers checked in the real order book: 5588, middle size 1 shares.
+Cheap offers checked in the real order book: 5599, middle size 1 shares.
 
 
-## Would an order get there in time? 2050 cheap prices
+## Would an order get there in time? 2062 cheap prices
 
 Profit = up to 20 shares each, after the fee, judged by Kalshi's price 5 minutes later.
 
 | Seconds after we saw it | Still there (1+ share) | Middle size | Cents a share | Profit if all bought |
 |---|---|---|---|---|
-| 0.1 | 24% | 8 | +2.0 | $+90.45 |
-| 0.6 | 18% | 5 | +1.5 | $+51.68 |
-| 1.1 | 15% | 5 | +1.2 | $+32.71 |
-| 1.6 | 14% | 7 | +1.4 | $+36.99 |
-| 2.6 | 13% | 7 | +1.5 | $+35.21 |
+| 0.1 | 24% | 8 | +2.0 | $+92.99 |
+| 0.6 | 19% | 5 | +1.6 | $+53.98 |
+| 1.1 | 15% | 5 | +1.2 | $+32.99 |
+| 1.6 | 14% | 7 | +1.4 | $+37.23 |
+| 2.6 | 13% | 6 | +1.5 | $+35.26 |
 
