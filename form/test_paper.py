@@ -40,3 +40,9 @@ def test_picky_waits_for_the_end_of_set_1():
     assert P.after_set_1(r("6-4 0-0"), "h", .06) and P.after_set_1(r("6-7 1-0"), "a", .06) and P.after_set_1(r("7-5"), "h", .06)
     assert not P.after_set_1(r("6-4 0-0"), "a", .06) and not P.after_set_1(r("6-4 2-0"), "h", .06) and not P.after_set_1(r("5-4"), "h", .06)
     assert not P.after_set_1(r("6-4 0-0"), "h", .09) and not P.after_set_1(r("6-4 3-6 0-0"), "h", .06)
+
+
+def test_lessons_drop_the_three_weak_spots():
+    r = lambda s: dict(score=s)
+    assert P.keeps_lessons(r("6-4 2-1"), "M15") and P.keeps_lessons(r("3-2"), "") and P.keeps_lessons(r("6-4 2-1"), "W50")
+    assert not P.keeps_lessons(r("6-4 2-1"), "W15") and not P.keeps_lessons(r("3-2"), "W35") and not P.keeps_lessons(r("6-4 2-6 1-0"), "M25")

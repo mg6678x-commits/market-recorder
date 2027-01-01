@@ -8,9 +8,12 @@ Rules frozen Jan 1 2027, 1:30 PM ET, so every match after that is a real test:
 A second version runs next to it from 2:00 PM ET with the same rules, plus how fast each event's courts play (court.py).
 A third, picky version runs from 4:00 PM ET: only the player who just won set 1, only in the first games of set 2, only on hard
 courts we know are hard (bigger events), and only when the edge is 5-8%.
+"Lessons" is the locked version without the three spots where the first tennis bot lost almost all of its money: W15 events, W35
+events, and bets made in set 3. It's a filter on the same bets, added Jan 1, 4:30 PM ET.
   python form/paper.py            update everything
   python form/paper.py 2026-12-13 test run from that day, prints only"""
 import csv, io, json, os, random, re, sys, time, unicodedata
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 import requests
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -187,6 +190,25 @@ def courts(slugs):
     return pick_model, is_hard
 
 
+def event_levels(slugs, path):
+    """W15, M25, ... from the event title, looked up once per match ('' for bigger events and UTR)."""
+    d = json.load(open(path)) if path and os.path.exists(path) else {}
+
+    def one(s):
+        r = get("https://gamma-api.polymarket.com/events", slug=s)
+        m = re.match(r"([MW]\d+)", ((r.json() if r else None) or [{}])[0].get("title") or "")
+        return s, m[1] if m else ""
+    with ThreadPoolExecutor(6) as p:
+        d.update(p.map(one, [s for s in dict.fromkeys(slugs) if s not in d]))
+    if path:
+        json.dump(d, open(path, "w"), separators=(",", ":"), sort_keys=True)
+    return d
+
+
+def keeps_lessons(r, level):
+    return level not in ("W15", "W35") and len(re.findall(r"\d+-\d+", r["score"])) < 3
+
+
 def update(path, rows, start, pick_model, truth, allow=lambda r, side, edge: True):
     old = []
     if path and os.path.exists(path):
@@ -235,7 +257,12 @@ def main():
         for slug, v in pickle.load(open("/tmp/tb/settle.pkl", "rb")).items():
             truth[slug] = settled(*v[:2]) if v[2] else None
     L = update(None if test else f"{HERE}/bets.csv", rows, start, lambda r: None, truth)
-    C = K = None
+    C = K = Z = None
+    try:
+        lv = event_levels([r["slug"] for r in L], None if test else f"{HERE}/levels.json")
+        Z = [r for r in L if keeps_lessons(r, lv[r["slug"]])]
+    except (Exception, SystemExit) as e:
+        print("lessons version skipped this time:", repr(e)[:200])
     try:
         pick_model, is_hard = courts({r["slug"] for r in rows})
         C = update(None if test else f"{HERE}/bets_court.csv", rows, start2, pick_model, truth)
@@ -244,7 +271,7 @@ def main():
         print("extra versions skipped this time:", repr(e)[:200])
     done = lambda R: [r for r in R if r["status"] == "bought" and r.get("won") is not None]
     out = ["# New tennis model (paper, no orders)", ""]
-    for name, R, since in (("Locked version", L, "1:30 PM"), ("With court speed", C, "2:00 PM"), ("Picky: hard court, set-1 winner, 5-8% edge", K, "4:00 PM")):
+    for name, R, since in (("Locked version", L, "1:30 PM"), ("Lessons from the first bot: no W15, W35 or set 3", Z, "1:30 PM"), ("With court speed", C, "2:00 PM"), ("Picky: hard court, set-1 winner, 5-8% edge", K, "4:00 PM")):
         if R is None:
             continue
         D = done(R)
@@ -265,7 +292,7 @@ def main():
         json.dump(dict(updated=int(time.time()), since=START, signals=len(L), **part(D), staked=len(D), range=spread(D),
                        conf=round(sum(r["profit_conf"] for r in D), 2), conf_staked=round(sum(r["size_conf"] for r in D), 2),
                        men=part([r for r in D if r["tour"] == "men"]), women=part([r for r in D if r["tour"] == "women"]), dogs=part([r for r in D if r["group"] == "underdog ahead"]),
-                       court=part(done(C)) if C is not None else None, picky=part(done(K)) if K is not None else None, fills=[row(r) for r in D[-1500:]], open=[row(r) for r in live]), f)
+                       court=part(done(C)) if C is not None else None, picky=part(done(K)) if K is not None else None, lessons=part(done(Z)) if Z is not None else None, fills=[row(r) for r in D[-1500:]], open=[row(r) for r in live]), f)
 
 
 if __name__ == "__main__":
