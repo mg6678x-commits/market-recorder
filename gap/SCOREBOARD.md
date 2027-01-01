@@ -6,10 +6,11 @@ Since 2026-12-31T22:11+00:00. 5 shares per offer, no fee, held to the end.
 
 | Coin | Offers | Fills | Shares | Profit | Per share | Range by market |
 |---|---|---|---|---|---|---|
-| all | 870 | 209 | 961 | -75.97 | -7.9c | -13.2c to -2.5c |
-| doge | 584 | 137 | 638 | -50.08 | -7.9c | -14.6c to -1.4c |
-| zec | 227 | 55 | 238 | -24.30 | -10.2c | -22.3c to +1.3c |
+| all | 889 | 213 | 981 | -83.02 | -8.5c | -13.6c to -3.4c |
+| doge | 597 | 140 | 653 | -54.88 | -8.4c | -14.7c to -1.6c |
+| zec | 231 | 55 | 238 | -24.30 | -10.2c | -22.3c to +1.3c |
 | bnb | 4 | 1 | 5 | -2.25 | -45.0c | too few yet |
+| hype | 2 | 1 | 5 | -2.25 | -45.0c | too few yet |
 | eth | 6 | 2 | 10 | +1.90 | +19.0c | too few yet |
 | sol | 26 | 6 | 30 | +1.45 | +4.8c | too few yet |
 | xrp | 23 | 8 | 40 | -2.70 | -6.8c | too few yet |
@@ -18,14 +19,14 @@ Since 2026-12-31T22:11+00:00. 5 shares per offer, no fee, held to the end.
 
 | Coin | Offers | Fills | Shares | Profit | Per share | Range by market |
 |---|---|---|---|---|---|---|
-| all | 8330 | 3754 | 17498 | -729.64 | -4.2c | -4.7c to -3.6c |
-| doge | 1751 | 603 | 2813 | -129.14 | -4.6c | -6.2c to -2.8c |
-| zec | 653 | 279 | 1211 | -48.84 | -4.0c | -6.9c to -1.3c |
-| bnb | 1676 | 721 | 3458 | -144.15 | -4.2c | -5.1c to -3.3c |
-| hype | 1598 | 720 | 3510 | -145.15 | -4.1c | -5.0c to -3.3c |
-| eth | 887 | 492 | 2273 | -82.47 | -3.6c | -5.4c to -2.0c |
-| sol | 830 | 458 | 2077 | -92.24 | -4.4c | -6.6c to -1.9c |
-| xrp | 935 | 481 | 2155 | -87.66 | -4.1c | -5.8c to -2.4c |
+| all | 8528 | 3827 | 17822 | -743.29 | -4.2c | -4.7c to -3.6c |
+| doge | 1799 | 615 | 2868 | -129.19 | -4.5c | -6.2c to -2.9c |
+| zec | 661 | 281 | 1221 | -54.59 | -4.5c | -7.3c to -1.7c |
+| bnb | 1727 | 735 | 3528 | -148.90 | -4.2c | -5.1c to -3.4c |
+| hype | 1636 | 730 | 3560 | -149.00 | -4.2c | -5.0c to -3.5c |
+| eth | 897 | 502 | 2310 | -79.92 | -3.5c | -5.0c to -1.8c |
+| sol | 844 | 464 | 2107 | -92.44 | -4.4c | -6.5c to -2.0c |
+| xrp | 964 | 500 | 2226 | -89.25 | -4.0c | -5.8c to -2.4c |
 
-Wide fills by how they happened: traded 53 (-1.5c a share), crossed 156 (-9.6c a share).
-Looks that got no answer: 26.3%.
+Wide fills by how they happened: traded 55 (-2.8c a share), crossed 158 (-10.0c a share).
+Looks that got no answer: 25.8%.
