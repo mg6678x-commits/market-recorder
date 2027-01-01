@@ -1,1 +1,4 @@
 time_utc,slug,match,pick,level,tour,group,score,prior,seen,price,chance,edge,status,won,profit,size_conf,profit_conf
+2027-01-01T18:41:54+00:00,utr-bhagra-bassems-2027-01-01,"Bhagra, Tej vs Bassem Sobhy, Michael","Bassem Sobhy, Michael",utr,men,even match,2-5,0.505,0.65,0.64,0.7715,0.1057,bought,,,,
+2027-01-01T18:41:54+00:00,utr-moe-putilin-2027-01-01,"Moe, Kaya vs Putilina, Anna","Putilina, Anna",utr,women,even match,3-5,0.5,0.51,0.53,0.7162,0.1888,gone,,,,
+2027-01-01T18:58:26+00:00,utr-jirouse-fathall-2027-01-01,"Jirousek, Tomas vs Fathalla, Nour","Jirousek, Tomas",utr,men,even match,3-1,0.5,0.56,0.62,0.693,0.1158,gone,,,,
