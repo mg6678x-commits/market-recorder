@@ -18,20 +18,20 @@ Record only, no bets. A jump = Kalshi's middle price moves 4c+ within 10 seconds
 | 120 | 113% | 5% | -4.8 (2) |
 | 300 | 121% | 8% | -1.4 (3) |
 
-## Tennis: 189 jumps in 16 markets
+## Tennis: 200 jumps in 18 markets
 
 | Seconds after | Polymarket US has moved | Still 1c+ cheap after fees | Avg result if bought then (c per share, vs Kalshi 5 min later) |
 |---|---|---|---|
-| 1 | 67% | 23% | +2.5 (43) |
-| 2 | 67% | 23% | +2.5 (43) |
-| 5 | 98% | 0% | - |
-| 10 | 99% | 0% | - |
-| 20 | 101% | 1% | -11.7 (2) |
-| 30 | 103% | 8% | +0.7 (16) |
-| 45 | 106% | 23% | -0.4 (43) |
-| 60 | 110% | 29% | -2.2 (55) |
-| 120 | 95% | 33% | -1.8 (63) |
-| 300 | 91% | 38% | -1.8 (71) |
+| 1 | 67% | 22% | +2.4 (44) |
+| 2 | 67% | 22% | +2.4 (44) |
+| 5 | 97% | 0% | - |
+| 10 | 98% | 0% | - |
+| 20 | 100% | 1% | -11.7 (2) |
+| 30 | 102% | 8% | +0.7 (16) |
+| 45 | 105% | 22% | -0.4 (44) |
+| 60 | 109% | 30% | -1.9 (59) |
+| 120 | 94% | 33% | -1.5 (66) |
+| 300 | 90% | 36% | -1.8 (73) |
 
 ## Other live games: 1442 jumps in 103 markets
 
@@ -48,18 +48,18 @@ Record only, no bets. A jump = Kalshi's middle price moves 4c+ within 10 seconds
 | 120 | 107% | 26% | -1.7 (371) |
 | 300 | 100% | 33% | -2.2 (479) |
 
-Cheap offers checked in the real order book: 4159, middle size 0 shares.
+Cheap offers checked in the real order book: 4351, middle size 0 shares.
 
 
-## Would an order get there in time? 584 cheap prices
+## Would an order get there in time? 776 cheap prices
 
 Profit = up to 20 shares each, after the fee, judged by Kalshi's price 5 minutes later.
 
 | Seconds after we saw it | Still there (1+ share) | Middle size | Cents a share | Profit if all bought |
 |---|---|---|---|---|
-| 0.1 | 10% | 7 | +3.0 | $+12.66 |
-| 0.7 | 8% | 6 | +2.9 | $+10.46 |
-| 1.1 | 7% | 9 | +2.7 | $+8.99 |
-| 1.6 | 7% | 9 | +2.6 | $+8.71 |
-| 2.6 | 7% | 9 | +2.6 | $+8.53 |
+| 0.1 | 8% | 7 | +3.0 | $+12.81 |
+| 0.7 | 7% | 6 | +2.9 | $+10.59 |
+| 1.1 | 6% | 7 | +2.6 | $+9.14 |
+| 1.6 | 5% | 9 | +2.6 | $+8.84 |
+| 2.6 | 5% | 9 | +2.6 | $+8.64 |
 
