@@ -48,5 +48,6 @@ def test_settle_and_report(tmp_path, monkeypatch):
     assert [float(x["profit"]) for x in r] == [3.0, -2.0] and [x["market"] for x in b.state["open"]] == ["c"]
     b.save(); assert "| doge | 9 | 2 | 10 | +1.00 | +10.0c |" in open(tmp_path / "SCOREBOARD.md").read()
     assert g.Bot().state["open"][0]["market"] == "c"
+    j = json.load(open(tmp_path / "app.json")); assert j["totals"]["wide"]["doge"] == dict(offers=9, fills=2, shares=10.0, profit=1.0, range="") and len(j["fills"]) == 2 and len(j["open"]) == 1
 def test_no_way_to_order():
     src = open(g.__file__).read(); assert ".post(" not in src and "SECRET" not in src and "PRIVATE" not in src

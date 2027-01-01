@@ -209,6 +209,7 @@ class Bot:
         if os.path.exists(f"{HERE}/fills.csv"):
             with open(f"{HERE}/fills.csv", newline="") as f:
                 rows = list(csv.DictReader(f))
+        self.for_app(rows)
         out = ["# Gap bot (paper, no orders)", "", f"Since {self.state['since']}. {SHARES} shares per offer, no fee, held to the end.", ""]
         for band, name in (("wide", "Gap 10c or more: the rule"), ("narrow", "Gap 5-10c: only for comparison")):
             out += [f"## {name}", "", "| Coin | Offers | Fills | Shares | Profit | Per share | Range by market |", "|---|---|---|---|---|---|---|"]
@@ -227,6 +228,23 @@ class Bot:
             f"Looks that got no answer: {100 * self.state['missed'] / max(1, self.state['looks']):.1f}%."]
         with open(f"{HERE}/SCOREBOARD.md", "w") as f:
             f.write("\n".join(out) + "\n")
+
+    def for_app(self, rows):
+        """A small file for the phone app: totals, plus the rule's latest fills."""
+        tot = {}
+        for band in ("wide", "narrow"):
+            for c in ["all"] + COINS:
+                g = [r for r in rows if r["band"] == band and c in ("all", r["coin"])]
+                n = sum(v for k, v in self.state["offers"].items() if k.endswith(band) and c in ("all", k.split()[0]))
+                if n:
+                    tot.setdefault(band, {})[c] = dict(offers=n, fills=len(g), shares=round(sum(float(r["shares"]) for r in g), 1),
+                                                       profit=round(sum(float(r["profit"]) for r in g), 2), range=spread(g) if c == "all" else "")
+        w = [r for r in rows if r["band"] == "wide"]
+        keep = ("time_utc", "coin", "side", "price", "shares", "how", "won", "profit")
+        with open(f"{HERE}/app.json", "w") as f:
+            json.dump(dict(updated=int(time.time()), since=self.state["since"], shares=SHARES, totals=tot,
+                           fills=[{k: r[k] for k in keep} for r in w[-1500:]], older=round(sum(float(r["profit"]) for r in w[:-1500]), 2),
+                           open=[{k: f.get(k) for k in keep} for f in self.state["open"] if f["band"] == "wide"]), f)
 
     def save(self, sync=True):
         with open(f"{HERE}/state.json", "w") as f:
