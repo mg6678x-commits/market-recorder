@@ -6,6 +6,8 @@ Rules frozen Jan 1 2027, 1:30 PM ET, so every match after that is a real test:
   - bought at the next look (usually a minute later), only if it costs no more than 1c extra; otherwise it's a miss
   - one $1 bet a match, held to the end
 A second version runs next to it from 2:00 PM ET with the same rules, plus how fast each event's courts play (court.py).
+A third, picky version runs from 4:00 PM ET: only the player who just won set 1, only in the first games of set 2, only on hard
+courts we know are hard (bigger events), and only when the edge is 5-8%.
   python form/paper.py            update everything
   python form/paper.py 2026-12-13 test run from that day, prints only"""
 import csv, io, json, os, random, re, sys, time, unicodedata
@@ -17,6 +19,7 @@ import court
 from model import Model
 RAW = "https://raw.githubusercontent.com/mg6678x-commits/tennis-bot/main/data/snapshots_{}.csv"
 START, EDGE, LOW, HIGH, SLIP, SPREAD = "2027-01-01T18:30:00+00:00", .05, .5, .95, .0101, .12
+START3, EDGE_MAX = "2027-01-01T21:00:00+00:00", .08
 START2, STATS = "2027-01-01T19:00:00+00:00", "https://stats.tennismylife.org/data/"
 MODELS = {"men": Model(.62, .055), "women": Model(.56, .055)}
 COLS = ["time_utc", "slug", "match", "pick", "level", "tour", "group", "score", "prior", "seen", "price", "chance", "edge", "status", "won", "profit", "size_conf", "profit_conf"]
@@ -51,7 +54,17 @@ def chance(tour, prior, score, model=None, memo={}):
     return memo[k]
 
 
-def signals(rows, start, pick_model=lambda r: None):
+def after_set_1(r, side, edge):
+    """The moment the picky version waits for: set 1 is over, at most one game played in set 2, and this player won set 1."""
+    z = [(int(a), int(b)) for a, b in re.findall(r"(\d+)-(\d+)", r["score"])]
+    if not 1 <= len(z) <= 2 or len(z) == 2 and sum(z[1]) > 1:
+        return False
+    a, b = z[0]
+    over = max(a, b) == 6 and abs(a - b) >= 2 or max(a, b) == 7
+    return over and (a > b) == (side == "h") and edge <= EDGE_MAX
+
+
+def signals(rows, start, pick_model=lambda r: None, allow=lambda r, side, edge: True):
     """First signal of each match, then what the next look would have cost."""
     by = {}
     for r in rows:
@@ -77,7 +90,7 @@ def signals(rows, start, pick_model=lambda r: None):
                 continue
             for side, c in (("h", f), ("a", 1 - f)):
                 b, a = q[side]
-                if LOW <= a <= HIGH and b >= .01 and 0 <= a - b <= SPREAD and c - a - fee(a) > EDGE:
+                if LOW <= a <= HIGH and b >= .01 and 0 <= a - b <= SPREAD and c - a - fee(a) > EDGE and allow(r, side, c - a - fee(a)):
                     p = float(r["prior_home"]) if side == "h" else 1 - float(r["prior_home"])
                     hit = dict(t=t, side=side, time_utc=r["time_utc"], slug=slug, match=f"{r['home']} vs {r['away']}", pick=r["home"] if side == "h" else r["away"], level=slug.split("-")[0],
                                tour=r["tour"], group="underdog ahead" if p < .45 else "favorite" if p > .55 else "even match", score=r["score"], prior=round(p, 3), seen=a, chance=round(c, 4), edge=round(c - a - fee(a), 4), status="wait", price=None)
@@ -169,10 +182,12 @@ def courts(slugs):
         if r["tour"] not in MODELS:
             return None
         return court.model(C.base(r["time_utc"][:10], r["tour"], r["slug"].split("-")[0], places.d.get(r["slug"], ""))[0])
-    return pick_model
+    hard = court.hard_courts({k: v for k, v in files.items() if v})
+    is_hard = lambda r: r["slug"].split("-")[0] in ("atp", "wta") and (r["tour"], places.d.get(r["slug"], "").lower()) in hard
+    return pick_model, is_hard
 
 
-def update(path, rows, start, pick_model, truth):
+def update(path, rows, start, pick_model, truth, allow=lambda r, side, edge: True):
     old = []
     if path and os.path.exists(path):
         with open(path, newline="") as f:
@@ -182,7 +197,7 @@ def update(path, rows, start, pick_model, truth):
             r[k] = float(r[k]) if r[k] not in ("", None) else None
     final = {r["slug"]: r for r in old if r["status"] in ("gone", "void") or r["won"] is not None}
     B = dict(final)
-    for s in signals(rows, start, pick_model):
+    for s in signals(rows, start, pick_model, allow):
         if s["slug"] not in final:
             B[s["slug"]] = s
     for s in old:                                   # older open ones stay until they settle
@@ -220,14 +235,16 @@ def main():
         for slug, v in pickle.load(open("/tmp/tb/settle.pkl", "rb")).items():
             truth[slug] = settled(*v[:2]) if v[2] else None
     L = update(None if test else f"{HERE}/bets.csv", rows, start, lambda r: None, truth)
+    C = K = None
     try:
-        C = update(None if test else f"{HERE}/bets_court.csv", rows, start2, courts({r["slug"] for r in rows}), truth)
+        pick_model, is_hard = courts({r["slug"] for r in rows})
+        C = update(None if test else f"{HERE}/bets_court.csv", rows, start2, pick_model, truth)
+        K = update(None if test else f"{HERE}/bets_picky.csv", rows, begin or ep(START3), lambda r: None, truth, lambda r, side, edge: after_set_1(r, side, edge) and is_hard(r))
     except (Exception, SystemExit) as e:            # the extra version must never stop the main one
-        print("court version skipped this time:", repr(e)[:200])
-        C = None
+        print("extra versions skipped this time:", repr(e)[:200])
     done = lambda R: [r for r in R if r["status"] == "bought" and r.get("won") is not None]
     out = ["# New tennis model (paper, no orders)", ""]
-    for name, R, since in (("Locked version", L, "1:30 PM"), ("With court speed", C, "2:00 PM")):
+    for name, R, since in (("Locked version", L, "1:30 PM"), ("With court speed", C, "2:00 PM"), ("Picky: hard court, set-1 winner, 5-8% edge", K, "4:00 PM")):
         if R is None:
             continue
         D = done(R)
@@ -248,7 +265,7 @@ def main():
         json.dump(dict(updated=int(time.time()), since=START, signals=len(L), **part(D), staked=len(D), range=spread(D),
                        conf=round(sum(r["profit_conf"] for r in D), 2), conf_staked=round(sum(r["size_conf"] for r in D), 2),
                        men=part([r for r in D if r["tour"] == "men"]), women=part([r for r in D if r["tour"] == "women"]), dogs=part([r for r in D if r["group"] == "underdog ahead"]),
-                       court=part(done(C)) if C is not None else None, fills=[row(r) for r in D[-1500:]], open=[row(r) for r in live]), f)
+                       court=part(done(C)) if C is not None else None, picky=part(done(K)) if K is not None else None, fills=[row(r) for r in D[-1500:]], open=[row(r) for r in live]), f)
 
 
 if __name__ == "__main__":

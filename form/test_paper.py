@@ -33,3 +33,10 @@ def test_grading_takes_the_fee():
     b = dict(price=.6, won=1, chance=.7)
     P.grade(b)
     assert abs(b["profit"] - (1 - .6 - .0695 * .6 * .4) / .6) < 1e-4
+
+
+def test_picky_waits_for_the_end_of_set_1():
+    r = lambda s: dict(score=s)
+    assert P.after_set_1(r("6-4 0-0"), "h", .06) and P.after_set_1(r("6-7 1-0"), "a", .06) and P.after_set_1(r("7-5"), "h", .06)
+    assert not P.after_set_1(r("6-4 0-0"), "a", .06) and not P.after_set_1(r("6-4 2-0"), "h", .06) and not P.after_set_1(r("5-4"), "h", .06)
+    assert not P.after_set_1(r("6-4 0-0"), "h", .09) and not P.after_set_1(r("6-4 3-6 0-0"), "h", .06)

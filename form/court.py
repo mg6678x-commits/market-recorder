@@ -110,3 +110,14 @@ def past_speeds(files):
             a[0] += x - avg
             a[1] += 1
     return {k: (a / (n + 12), n) for k, (a, n) in out.items()}
+
+
+def hard_courts(files):
+    """(tour, event) pairs whose latest edition in the match stats was on hard court."""
+    last = {}
+    for name in sorted(files):                     # oldest year first, so the newest one wins
+        for r in csv.DictReader(io.StringIO(files[name].lstrip("\ufeff"))):
+            k = ("women" if "wta" in name else "men", re.sub(r"\s*\d+$", "", r["tourney_name"]).lower())
+            if r.get("tourney_date", "") >= last.get(k, ("", ""))[0]:
+                last[k] = (r.get("tourney_date", ""), r.get("surface"))
+    return {k for k, v in last.items() if v[1] == "Hard"}
