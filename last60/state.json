@@ -1,1 +1,1 @@
-{"since": "2027-01-01T17:51+00:00", "open": [], "looks": 1259, "missed": 0, "markets": 144, "updated": 1798831275}
+{"since": "2027-01-01T17:51+00:00", "open": [{"time_utc": "2027-01-01T19:49:18+00:00", "market": "cpc-btc-updown-5m-2027-01-01-1945z", "coin": "btc", "side": "Up", "seconds_left": 41, "seen": 0.79, "chance": 0.832, "edge": 0.0305, "at": 1798832958.8443866, "end": 1798833000, "shares_there": 825.92, "price": 0.77, "status": "bought"}], "looks": 1679, "missed": 0, "markets": 192, "updated": 1798833080}
