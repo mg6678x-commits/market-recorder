@@ -6,25 +6,25 @@ Since 2026-12-31T22:11+00:00. 5 shares per offer, no fee, held to the end.
 
 | Coin | Offers | Fills | Shares | Profit | Per share | Range by market |
 |---|---|---|---|---|---|---|
-| all | 273 | 70 | 305 | -17.99 | -5.9c | -16.0c to +4.7c |
-| doge | 130 | 33 | 144 | -4.46 | -3.1c | -15.5c to +9.9c |
-| zec | 131 | 34 | 146 | -15.58 | -10.7c | -25.1c to +5.9c |
+| all | 337 | 81 | 360 | -27.49 | -7.6c | -16.9c to +1.6c |
+| doge | 152 | 38 | 169 | -9.26 | -5.5c | -16.5c to +6.1c |
+| zec | 172 | 40 | 176 | -20.28 | -11.5c | -27.3c to +3.7c |
 | bnb | 2 | 0 | 0 | +0.00 | +0.0c | too few yet |
 | sol | 2 | 0 | 0 | +0.00 | +0.0c | too few yet |
-| xrp | 8 | 3 | 15 | +2.05 | +13.7c | too few yet |
+| xrp | 9 | 3 | 15 | +2.05 | +13.7c | too few yet |
 
 ## Gap 5-10c: only for comparison
 
 | Coin | Offers | Fills | Shares | Profit | Per share | Range by market |
 |---|---|---|---|---|---|---|
-| all | 2671 | 1220 | 5591 | -261.04 | -4.7c | -5.8c to -3.5c |
-| doge | 535 | 186 | 858 | -56.41 | -6.6c | -9.4c to -3.5c |
-| zec | 440 | 193 | 800 | -40.05 | -5.0c | -8.1c to -1.4c |
-| bnb | 466 | 214 | 1011 | -48.70 | -4.8c | -6.6c to -3.1c |
-| hype | 456 | 208 | 1013 | -48.84 | -4.8c | -6.8c to -3.1c |
-| eth | 259 | 139 | 649 | -14.57 | -2.2c | -4.9c to +0.2c |
-| sol | 219 | 129 | 586 | -4.46 | -0.8c | -5.1c to +4.2c |
-| xrp | 296 | 151 | 674 | -48.02 | -7.1c | -10.7c to -4.0c |
+| all | 2998 | 1365 | 6262 | -271.82 | -4.3c | -5.4c to -3.3c |
+| doge | 595 | 205 | 953 | -57.81 | -6.1c | -8.6c to -3.2c |
+| zec | 496 | 212 | 890 | -38.85 | -4.4c | -7.4c to -1.1c |
+| bnb | 518 | 236 | 1120 | -51.11 | -4.6c | -6.1c to -3.0c |
+| hype | 504 | 232 | 1128 | -50.09 | -4.4c | -6.3c to -2.8c |
+| eth | 295 | 158 | 734 | -13.57 | -1.8c | -4.8c to +0.8c |
+| sol | 247 | 148 | 657 | -6.82 | -1.0c | -5.0c to +3.5c |
+| xrp | 343 | 174 | 780 | -53.58 | -6.9c | -10.4c to -3.8c |
 
-Wide fills by how they happened: traded 20 (+8.8c a share), crossed 50 (-10.0c a share).
-Looks that got no answer: 55.6%.
+Wide fills by how they happened: traded 22 (+6.2c a share), crossed 59 (-11.4c a share).
+Looks that got no answer: 52.9%.
