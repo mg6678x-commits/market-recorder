@@ -7,6 +7,7 @@ import scan
 OUT = os.environ.get("DEEP_OUT", f"{HERE}/work")
 G = {"try": "KXWNBAGAME",
      "tour": "KXATPMATCH KXWTAMATCH KXATPCHALLENGERMATCH KXWTACHALLENGERMATCH",
+     "totals": "KXATPGTOTAL KXWTAGTOTAL",
      "itfm": "KXITFMATCH", "itfw": "KXITFWMATCH",
      "pro": "KXNFLGAME KXNBAGAME KXNHLGAME KXWNBAGAME KXMLBGAME", "college": "KXNCAAFGAME KXNCAAMBGAME KXNCAAWBGAME KXNCAABGAME",
      "soccer": "KXEPLGAME KXMLSGAME KXLALIGAGAME KXSERIEAGAME KXBUNDESLIGAGAME KXLIGUE1GAME KXUCLGAME KXUELGAME KXUECLGAME KXEFLCHAMPIONSHIPGAME KXLIGAMXGAME KXBRASILEIROGAME KXEREDIVISIEGAME KXLIGAPORTUGALGAME",
@@ -59,6 +60,10 @@ def prices(group, minutes):
     todo = []
     for (s, e), v in ev.items():
         v.sort(key=lambda r: r["t"])
+        if group == "totals":                          # total games: the three middle lines of each match
+            v.sort(key=lambda r: int(r["t"].split("-")[-1]) if r["t"].split("-")[-1].isdigit() else 0)
+            todo += v[max(0, len(v) // 2 - 1):len(v) // 2 + 2]
+            continue
         todo += v if len(v) == 3 else v[:1]            # two sides mirror each other; soccer has three
     low = ("M15 ", "W15 ")                             # the smallest events last
     todo = sorted((r for r in todo if r["t"] not in got), key=lambda r: (any(k in (r["rule"] or "") for k in low), -r["c"]))
