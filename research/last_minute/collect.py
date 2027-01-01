@@ -8,6 +8,7 @@ sys.path.insert(0, f"{HERE}/../kalshi_scan")
 import scan
 num, ep = scan.num, scan.ep
 OUT = os.environ.get("DEEP_OUT", f"{HERE}/work")
+clean = lambda x: num(str(x).replace(",", "").replace("$", "")) if x not in (None, "") else None
 S, BACK, TAIL = requests.Session(), 1960, 65
 
 
@@ -28,7 +29,7 @@ def listing(series, pages=10 ** 9):
             d = must(path, series_ticker=series, limit=1000, **extra, **({"cursor": cur} if cur else {}))
             for m in d.get("markets") or []:
                 if m.get("result") in ("yes", "no") and m.get("floor_strike"):
-                    rows[m["ticker"]] = (int(ep(m["close_time"])), m["ticker"], float(m["floor_strike"]), int(m["result"] == "yes"), num(m.get("volume_fp")) or 0, num(m.get("expiration_value")), path[0] == "h")
+                    rows[m["ticker"]] = (int(ep(m["close_time"])), m["ticker"], clean(m["floor_strike"]), int(m["result"] == "yes"), num(m.get("volume_fp")) or 0, clean(m.get("expiration_value")), path[0] == "h")
             cur, n = d.get("cursor"), n + 1
             if not cur or not d.get("markets") or n >= pages:
                 break
