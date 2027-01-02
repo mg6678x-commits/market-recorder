@@ -22,5 +22,5 @@ time_utc,slug,match,pick,level,tour,group,score,prior,seen,price,chance,edge,sta
 2027-01-02T03:32:11+00:00,wta-sramkov-bronzet-2027-01-01,Rebecca Sramkova vs Lucia Bronzetti,Rebecca Sramkova,wta,women,favorite,6-4 2-3,0.655,0.69,0.73,0.7623,0.0575,gone,,,,
 2027-01-02T04:20:56+00:00,wta-zhang-yaneva-2027-01-01,Shuai Zhang vs Elizara Yaneva,Shuai Zhang,wta,women,favorite,3-1,0.665,0.73,0.73,0.8026,0.0589,bought,,,,
 2027-01-02T04:25:13+00:00,atp-svajda-dimitro-2027-01-01,Zachary Svajda vs Grigor Dimitrov,Grigor Dimitrov,atp,men,favorite,3-6 3-4,0.565,0.832,0.86,0.9012,0.0595,gone,,,,
-2027-01-02T04:45:35+00:00,wta-pigato-tormo-2027-01-01,Lisa Pigato vs Sara Sorribes Tormo,Lisa Pigato,wta,women,even match,6-3 5-3,0.5,0.889,0.886,0.9557,0.0599,bought,1.0,0.1207,2.2,0.2656
+2027-01-02T04:45:35+00:00,wta-pigato-tormo-2027-01-01,Lisa Pigato vs Sara Sorribes Tormo,Lisa Pigato,wta,women,even match,6-3 5-3,0.5,0.889,0.886,0.9557,0.0599,bought,1,0.1207,2.2,0.2656
 2027-01-02T05:16:22+00:00,wta-timofee-teichma-2027-01-01,Maria Timofeeva vs Jil Teichmann,Jil Teichmann,wta,women,even match,6-7 0-0,0.46,0.65,0.64,0.7257,0.0599,bought,,,,
