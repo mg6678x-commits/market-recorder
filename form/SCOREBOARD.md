@@ -2,7 +2,7 @@
 
 ## Locked version
 
-Since Jan 1 2027, 1:30 PM ET. $1 a bet, full fee. 25 signals: 13 finished, 1 open, 11 got away.
+Since Jan 1 2027, 1:30 PM ET. $1 a bet, full fee. 27 signals: 13 finished, 3 open, 11 got away.
 
 | | Bets | Won | Avg price | Profit | Return | Range |
 |---|---|---|---|---|---|---|
@@ -20,7 +20,7 @@ Same bets sized by confidence: +2.91 on $15 (+19.5%).
 
 ## Lessons from the first bot: no W15, W35 or set 3
 
-Since Jan 1 2027, 1:30 PM ET. $1 a bet, full fee. 24 signals: 12 finished, 1 open, 11 got away.
+Since Jan 1 2027, 1:30 PM ET. $1 a bet, full fee. 26 signals: 12 finished, 3 open, 11 got away.
 
 | | Bets | Won | Avg price | Profit | Return | Range |
 |---|---|---|---|---|---|---|
@@ -38,7 +38,7 @@ Same bets sized by confidence: +3.88 on $14 (+27.8%).
 
 ## Opponent back from a 4-8 week break
 
-Since Jan 1 2027, 5:30 PM ET. $1 a bet, full fee. 12 signals: 7 finished, 0 open, 5 got away.
+Since Jan 1 2027, 5:30 PM ET. $1 a bet, full fee. 13 signals: 7 finished, 1 open, 5 got away.
 
 | | Bets | Won | Avg price | Profit | Return | Range |
 |---|---|---|---|---|---|---|
@@ -55,7 +55,7 @@ Same bets sized by confidence: +0.77 on $8 (+9.6%).
 
 ## Taught on our own data
 
-Since Jan 1 2027, 5:00 PM ET. $1 a bet, full fee. 24 signals: 13 finished, 1 open, 10 got away.
+Since Jan 1 2027, 5:00 PM ET. $1 a bet, full fee. 26 signals: 13 finished, 3 open, 10 got away.
 
 | | Bets | Won | Avg price | Profit | Return | Range |
 |---|---|---|---|---|---|---|
@@ -74,7 +74,7 @@ Same bets sized by confidence: -0.37 on $16 (-2.3%).
 
 ## Our own data, no W15, W35 or set 3
 
-Since Jan 1 2027, 5:00 PM ET. $1 a bet, full fee. 23 signals: 12 finished, 1 open, 10 got away.
+Since Jan 1 2027, 5:00 PM ET. $1 a bet, full fee. 25 signals: 12 finished, 3 open, 10 got away.
 
 | | Bets | Won | Avg price | Profit | Return | Range |
 |---|---|---|---|---|---|---|
@@ -93,7 +93,7 @@ Same bets sized by confidence: +0.66 on $15 (+4.4%).
 
 ## With court speed
 
-Since Jan 1 2027, 2:00 PM ET. $1 a bet, full fee. 25 signals: 12 finished, 1 open, 12 got away.
+Since Jan 1 2027, 2:00 PM ET. $1 a bet, full fee. 27 signals: 12 finished, 3 open, 12 got away.
 
 | | Bets | Won | Avg price | Profit | Return | Range |
 |---|---|---|---|---|---|---|
