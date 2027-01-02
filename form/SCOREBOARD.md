@@ -55,7 +55,7 @@ Same bets sized by confidence: +0.49 on $7 (+6.7%).
 
 ## Taught on our own data
 
-Since Jan 1 2027, 5:00 PM ET. $1 a bet, full fee. 19 signals: 10 finished, 1 open, 8 got away.
+Since Jan 1 2027, 5:00 PM ET. $1 a bet, full fee. 21 signals: 10 finished, 2 open, 9 got away.
 
 | | Bets | Won | Avg price | Profit | Return | Range |
 |---|---|---|---|---|---|---|
@@ -73,7 +73,7 @@ Same bets sized by confidence: -1.64 on $13 (-12.8%).
 
 ## Our own data, no W15, W35 or set 3
 
-Since Jan 1 2027, 5:00 PM ET. $1 a bet, full fee. 18 signals: 9 finished, 1 open, 8 got away.
+Since Jan 1 2027, 5:00 PM ET. $1 a bet, full fee. 20 signals: 9 finished, 2 open, 9 got away.
 
 | | Bets | Won | Avg price | Profit | Return | Range |
 |---|---|---|---|---|---|---|
