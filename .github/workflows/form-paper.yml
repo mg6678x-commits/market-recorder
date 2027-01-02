@@ -1,5 +1,6 @@
 name: form-paper
-# New tennis model, paper only: reads saved scores and prices, keeps score. No orders, no keys.
+# New tennis model, paper only: reads saved scores and prices, keeps score every 5 minutes. No orders, no keys.
+# GitHub often skips or delays scheduled runs, so one run keeps going for hours and the schedule only queues the next one.
 on:
   schedule:
     - cron: "17,47 * * * *"
@@ -11,7 +12,7 @@ concurrency:
 jobs:
   score:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
         with:
@@ -26,12 +27,21 @@ jobs:
         with:
           path: /tmp/court_stats
           key: court-stats-${{ steps.day.outputs.d }}
-      - run: python form/paper.py
       - run: |
           git config user.name recorder
           git config user.email recorder@users.noreply.github.com
-          git add form
-          git diff --cached --quiet && exit 0
-          git commit -qm "new tennis model (paper): save"
-          for i in 1 2 3 4 5 6; do git push -q && exit 0; sleep $((RANDOM % 6 + 1)); git pull -q --rebase; done
-          exit 1
+          saved=-9999
+          while [ $SECONDS -lt 20000 ]; do
+            git pull -q --rebase || true
+            python form/paper.py > /tmp/out.txt 2>&1 || tail -n 5 /tmp/out.txt
+            git add form
+            # save when a bet changed, otherwise every 20 minutes
+            if ! git diff --cached --quiet -- 'form/bets*.csv' || [ $((SECONDS - saved)) -gt 1200 ]; then
+              git commit -qm "new tennis model (paper): save" || true
+              for i in 1 2 3 4 5 6; do git push -q && saved=$SECONDS && break; sleep $((RANDOM % 6 + 1)); git pull -q --rebase; done
+              tail -n 3 /tmp/out.txt
+            else
+              git reset -q --hard
+            fi
+            sleep 300
+          done

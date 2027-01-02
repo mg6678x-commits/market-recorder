@@ -81,3 +81,23 @@ def test_ideas():
     go = lambda *r: i.second_bets(L, list(r), P.chance, P.fee, P.ep, P.unchanged, P.SLIP, P.EDGE, P.LOW, P.HIGH)
     x = go(row(0, .6), row(10, .6), row(16, .6), row(17, .6)); assert len(x) == 1 and x[0]["status"] == "bought" and x[0]["price"] == .6 and x[0]["time_utc"][11:16] == "10:16"
     assert go(row(0, .6), row(16, .6), row(17, .7))[0]["status"] == "gone" and go(row(0, .6), row(16, .84), row(17, .84)) == []
+
+
+def test_ended_match_counts_before_the_official_settlement(monkeypatch):
+    ev = {"ended": True, "markets": [{"sportsMarketType": "moneyline", "closed": False, "outcomes": '["A", "B"]', "outcomePrices": '["0.0005", "0.9995"]'}]}
+    monkeypatch.setattr(P, "get", lambda *a, **q: type("R", (), {"json": lambda self: [ev]})()); P.EARLY.clear()
+    assert P.result("m") == (["A", "B"], 1) and P.EARLY == {"m"} and P.result("m", official=True) is None
+    ev["ended"] = False; assert P.result("m") is None                                   # still being played
+    ev["ended"] = True; ev["markets"][0]["outcomePrices"] = '["0.2", "0.8"]'; assert P.result("m") is None
+
+
+def test_early_grade_is_checked_again(monkeypatch, tmp_path):
+    import csv, json
+    (tmp_path / "early.json").write_text('["m", "n"]'); P.EARLY.clear()
+    monkeypatch.setattr(P, "result", lambda s, official=False: (["A", "B"], 0) if s == "m" else None); truth = {}
+    assert P.recheck(str(tmp_path / "early.json"), truth) == {"m"} and P.EARLY == {"n"} and truth == {"m": (["A", "B"], 0)}
+    b = dict.fromkeys(P.COLS, ""); b.update(time_utc="2027-01-02T00:00:00+00:00", slug="m", pick="A", price="0.5", chance="0.6", status="bought", won="0.0", profit="-1.0", size_conf="1", profit_conf="-1")
+    with open(tmp_path / "b.csv", "w", newline="") as f:
+        w = csv.DictWriter(f, P.COLS); w.writeheader(); w.writerow(b)
+    monkeypatch.setattr(P, "signals", lambda *a, **k: []); out = P.update(str(tmp_path / "b.csv"), [], 0, None, truth, undo={"m"})
+    assert out[0]["won"] == 1 and out[0]["profit"] > .9                                 # the early grade was wrong, now fixed

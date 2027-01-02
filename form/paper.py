@@ -130,13 +130,41 @@ def signals(rows, start, pick_model=lambda r: None, allow=lambda r, side, edge: 
             yield hit
 
 
-def result(slug):
-    """(names, winner's position) once Polymarket has settled the match, 'void' if it was refunded, None before that."""
+EARLY = set()                                       # graded when the match ended, before the official settlement; checked again later
+
+
+def result(slug, official=False):
+    """(names, winner's position), 'void' if it was refunded, None while it's being played. The official settlement comes 35-55
+    minutes after the last point, so a match that has ended with one player at 99.5c+ counts right away (since Jan 1, 11 PM ET)."""
     d = get("https://gamma-api.polymarket.com/events", slug=slug)
     js = lambda v: json.loads(v) if isinstance(v, str) else v
-    for m in ((d.json() if d else None) or [{}])[0].get("markets", []):
-        if (m.get("sportsMarketType") or "").lower() == "moneyline" and m.get("closed"):
-            return settled(js(m["outcomes"]), [float(x) for x in js(m["outcomePrices"])])
+    ev = ((d.json() if d else None) or [{}])[0]
+    for m in ev.get("markets", []):
+        if (m.get("sportsMarketType") or "").lower() == "moneyline":
+            names, prices = js(m["outcomes"]), [float(x) for x in js(m["outcomePrices"])]
+            if m.get("closed"):
+                return settled(names, prices)
+            if ev.get("ended") and max(prices) >= .995 and not official:
+                EARLY.add(slug)
+                return settled(names, prices)
+
+
+def recheck(path, truth):
+    """Matches graded early: once they're officially settled, keep the result or undo it so it's graded again."""
+    try:
+        with open(path) as f:
+            old = json.load(f)
+    except (OSError, ValueError):
+        old = []
+    undo = set()
+    for s in old:
+        r = result(s, official=True)
+        if r is None:
+            EARLY.add(s)
+        else:
+            truth[s] = r
+            undo.add(s)
+    return undo
 
 
 def settled(names, prices):
@@ -242,7 +270,7 @@ def own_models():
     return lambda r: m.get(own.group(r["tour"], r["slug"]))
 
 
-def update(path, rows, start, pick_model, truth, allow=lambda r, side, edge: True):
+def update(path, rows, start, pick_model, truth, allow=lambda r, side, edge: True, undo=()):
     old = []
     if path and os.path.exists(path):
         with open(path, newline="") as f:
@@ -250,6 +278,8 @@ def update(path, rows, start, pick_model, truth, allow=lambda r, side, edge: Tru
     for r in old:
         for k in ("prior", "seen", "price", "chance", "edge", "won", "profit", "size_conf", "profit_conf"):
             r[k] = float(r[k]) if r[k] not in ("", None) else None
+        if r["slug"] in undo and r["status"] in ("bought", "void"):
+            r.update(status="bought", won=None, profit=None, size_conf=None, profit_conf=None)
     final = {r["slug"]: r for r in old if r["status"] in ("gone", "void") or r["won"] is not None}
     B = dict(final)
     for s in signals(rows, start, pick_model, allow):
@@ -289,10 +319,11 @@ def main():
         import pickle
         for slug, v in pickle.load(open("/tmp/tb/settle.pkl", "rb")).items():
             truth[slug] = settled(*v[:2]) if v[2] else None
-    L = update(None if test else f"{HERE}/bets.csv", rows, start, lambda r: None, truth)
+    undo = set() if test else recheck(f"{HERE}/early.json", truth)
+    L = update(None if test else f"{HERE}/bets.csv", rows, start, lambda r: None, truth, undo=undo)
     C = K = Z = O = OZ = B = None
     try:
-        O = update(None if test else f"{HERE}/bets_own.csv", rows, begin or ep(START4), own_models(), truth)
+        O = update(None if test else f"{HERE}/bets_own.csv", rows, begin or ep(START4), own_models(), truth, undo=undo)
     except (Exception, SystemExit) as e:
         print("own-data version skipped this time:", repr(e)[:200])
     try:
@@ -308,8 +339,8 @@ def main():
         print("break version skipped this time:", repr(e)[:200])
     try:
         pick_model, is_hard = courts({r["slug"] for r in rows})
-        C = update(None if test else f"{HERE}/bets_court.csv", rows, start2, pick_model, truth)
-        K = update(None if test else f"{HERE}/bets_picky.csv", rows, begin or ep(START3), lambda r: None, truth, lambda r, side, edge: after_set_1(r, side, edge) and is_hard(r))
+        C = update(None if test else f"{HERE}/bets_court.csv", rows, start2, pick_model, truth, undo=undo)
+        K = update(None if test else f"{HERE}/bets_picky.csv", rows, begin or ep(START3), lambda r: None, truth, lambda r, side, edge: after_set_1(r, side, edge) and is_hard(r), undo=undo)
     except (Exception, SystemExit) as e:            # the extra version must never stop the main one
         print("extra versions skipped this time:", repr(e)[:200])
     done = lambda R: [r for r in R if r["status"] == "bought" and r.get("won") is not None]
@@ -346,11 +377,16 @@ def main():
         f.write("\n".join(out) + "\n")
     D, live = done(L), [r for r in L if r["status"] == "bought" and r.get("won") is None]
     row = lambda r: dict(time_utc=r["time_utc"], coin=r["pick"], side="to win", price=r["price"], won=r.get("won"), profit=r.get("profit"), chance=r["chance"])
+    with open(f"{HERE}/early.json", "w") as f:
+        json.dump(sorted(EARLY), f)
     part = lambda k: dict(bets=len(k), profit=round(sum(r["profit"] for r in k), 2), won=sum(r["won"] for r in k), conf=round(sum(r["profit_conf"] for r in k), 2), conf_staked=round(sum(r["size_conf"] for r in k), 2))
+    full = lambda R: None if R is None else dict(**part(done(R)), open=sum(r["status"] in ("bought", "wait") and r.get("won") is None for r in R), missed=sum(r["status"] == "gone" for r in R))
+    of = lambda k, v: full([r for r in L if r[k] == v])
     with open(f"{HERE}/app.json", "w") as f:
-        json.dump(dict(updated=int(time.time()), since=START, signals=len(L), **part(D), staked=len(D), range=spread(D),
-                       men=part([r for r in D if r["tour"] == "men"]), women=part([r for r in D if r["tour"] == "women"]), dogs=part([r for r in D if r["group"] == "underdog ahead"]),
-                       court=part(done(C)) if C is not None else None, picky=part(done(K)) if K is not None else None, lessons=part(done(Z)) if Z is not None else None, rust=part(done(B)) if B is not None else None, own=part(done(O)) if O is not None else None, own_lessons=part(done(OZ)) if OZ is not None else None, ideas=[dict(name=ideas.NAMES[k], **part(done(R))) for k, R in I.items()], fills=[row(r) for r in D[-1500:]], open=[row(r) for r in live]), f)
+        json.dump(dict(updated=int(time.time()), since=START, signals=len(L), **part(D), staked=len(D), range=spread(D), all=full(L),
+                       men=of("tour", "men"), women=of("tour", "women"), favorites=of("group", "favorite"), even=of("group", "even match"), dogs=of("group", "underdog ahead"),
+                       court=full(C), picky=full(K), lessons=full(Z), rust=full(B), own=full(O), own_lessons=full(OZ),
+                       ideas=[dict(name=ideas.NAMES[k], **full(R)) for k, R in I.items()], fills=[row(r) for r in D[-1500:]], open=[row(r) for r in live]), f)
 
 
 if __name__ == "__main__":
