@@ -1,0 +1,25 @@
+name: five-minute
+# One-off research: every 5-minute coin market's last-minute trades. No orders, no keys. Started by hand only, one machine.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  get:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      DEEP_OUT: /tmp/work
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - run: python -u research/last_minute/five.py 335 eth sol xrp bnb doge hype
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: five-minute
+          path: /tmp/work
+          retention-days: 30
