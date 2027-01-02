@@ -145,3 +145,9 @@ start,slug,lg,pa,pb,a,b
 2027-01-02T08:43:00Z,ebfsa-juv-nap-2027-01-02-dh3,ebfsa,RuBIX,cl1vlind,2,6
 2027-01-02T08:55:00Z,ebfsa-sas-nap-2027-01-02-dh4,ebfsa,SPACE,cl1vlind,1,4
 2027-01-02T08:55:00Z,ebfsa-bol-roma-2027-01-02-dh4,ebfsa,v1nn,dor1an,3,4
+2027-01-02T09:07:00Z,ebfsa-nap-bol-2027-01-02-dh4,ebfsa,cl1vlind,v1nn,3,3
+2027-01-02T09:07:00Z,ebfsa-juv-sas-2027-01-02-dh4,ebfsa,RuBIX,SPACE,3,1
+2027-01-02T09:19:00Z,ebfsa-bol-juv-2027-01-02-dh4,ebfsa,v1nn,RuBIX,6,4
+2027-01-02T09:19:00Z,ebfsa-roma-nap-2027-01-02-dh4,ebfsa,dor1an,cl1vlind,1,6
+2027-01-02T09:31:00Z,ebfsa-juv-roma-2027-01-02-dh4,ebfsa,RuBIX,dor1an,4,4
+2027-01-02T09:31:00Z,ebfsa-sas-bol-2027-01-02-dh4,ebfsa,SPACE,v1nn,2,4
