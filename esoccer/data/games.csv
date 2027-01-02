@@ -67,3 +67,7 @@ start,slug,lg,pa,pb,a,b
 2027-01-02T02:00:00Z,ebfwcb-ger-bel-2027-01-02-dh1,ebfwcb,Maslja,Int1liGenT,2,1
 2027-01-02T02:12:00Z,ebfwcb-net-ger-2027-01-02-dh1,ebfwcb,Dov1n,Maslja,5,4
 2027-01-02T02:12:00Z,ebfwcb-mor-por-2027-01-02-dh1,ebfwcb,Lx7ss,Rodja,1,2
+2027-01-02T02:24:00Z,ebfwcb-ger-mor-2027-01-02-dh1,ebfwcb,Maslja,Lx7ss,6,4
+2027-01-02T02:24:00Z,ebfwcb-bel-net-2027-01-02-dh1,ebfwcb,Int1liGenT,Dov1n,4,2
+2027-01-02T02:36:00Z,ebfwcb-mor-bel-2027-01-02-dh1,ebfwcb,Lx7ss,Int1liGenT,6,4
+2027-01-02T02:36:00Z,ebfwcb-por-ger-2027-01-02-dh1,ebfwcb,Rodja,Maslja,4,4
