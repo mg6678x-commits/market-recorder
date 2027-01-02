@@ -6,14 +6,16 @@ time_utc,slug,match,pick,level,tour,group,score,prior,seen,price,chance,edge,sta
 2027-01-01T22:29:57+00:00,wta-stoiana-gorgodz-2027-01-01,Mary Stoiana vs Ekaterine Gorgodze,Mary Stoiana,wta,women,favorite,1-3,0.795,0.54,0.55,0.6107,0.0535,bought,1.0,0.7869,0.39,0.3043
 2027-01-01T23:58:59+00:00,wta-grabher-ku-2027-01-01,Julia Grabher vs Yeon-Woo Ku,Yeon-Woo Ku,wta,women,favorite,1-3,0.585,0.67,0.71,0.7416,0.0562,gone,,,,
 2027-01-02T00:12:32+00:00,wta-mandlik-erjavec-2027-01-01,Elizabeth Mandlik vs Veronika Erjavec,Elizabeth Mandlik,wta,women,favorite,4-3,0.575,0.59,0.51,0.6688,0.062,bought,1.0,0.9267,1.15,1.07
-2027-01-02T00:50:17+00:00,atp-samuel-travagl-2027-01-01,Toby Samuel vs Stefano Travaglia,Stefano Travaglia,atp,men,underdog ahead,0-6 1-2,0.245,0.68,0.62,0.7853,0.0901,bought,1,0.5865,1.57,0.9194
+2027-01-02T00:50:17+00:00,atp-samuel-travagl-2027-01-01,Toby Samuel vs Stefano Travaglia,Stefano Travaglia,atp,men,underdog ahead,0-6 1-2,0.245,0.68,0.62,0.7853,0.0901,bought,1.0,0.5865,1.57,0.9194
 2027-01-02T00:52:28+00:00,utr-kos-vasilia-2026-12-31,"Kos, Dorian vs Vasiliadis, Evan","Vasiliadis, Evan",utr,men,favorite,4-6 6-5,0.59,0.51,0.53,0.6887,0.1613,gone,,,,
-2027-01-02T01:03:21+00:00,atp-trungel-purcell-2027-01-01,Marco Trungelliti vs Max Purcell,Max Purcell,atp,men,favorite,6-6,0.655,0.54,0.47,0.6179,0.0606,bought,,,,
-2027-01-02T01:07:40+00:00,wta-gadecki-akugue-2027-01-01,Olivia Gadecki vs Noma Noha Akugue,Noma Noha Akugue,wta,women,underdog ahead,5-7 0-1,0.335,0.67,0.66,0.7455,0.0602,bought,1,0.4915,0.82,0.4042
-2027-01-02T01:28:15+00:00,utr-nawarat-vanderm-2027-01-01,"Nawarathna, Mineth vs van der Merwe, Wihan","Nawarathna, Mineth",utr,men,underdog ahead,6-2 5-4,0.26,0.77,0.73,0.836,0.0537,bought,1,0.3511,1.37,0.4801
-2027-01-02T01:33:47+00:00,wta-dolehid-aksu-2027-01-01,Caroline Dolehide vs Ayla Aksu Kahraman,Caroline Dolehide,wta,women,favorite,3-2,0.725,0.66,0.66,0.7803,0.1047,bought,,,,
-2027-01-02T01:34:53+00:00,atp-kwon-rocha-2027-01-01,Soon-Woo Kwon vs Henrique Rocha,Soon-Woo Kwon,atp,men,favorite,6-4 1-6 1-0,0.685,0.62,0.58,0.6964,0.0601,bought,,,,
-2027-01-02T01:35:59+00:00,utr-asakura-ito-2027-01-01,"Asakura, Uta vs Ito, Moka","Asakura, Uta",utr,women,even match,3-2,0.55,0.56,0.53,0.639,0.0618,bought,,,,
+2027-01-02T01:03:21+00:00,atp-trungel-purcell-2027-01-01,Marco Trungelliti vs Max Purcell,Max Purcell,atp,men,favorite,6-6,0.655,0.54,0.47,0.6179,0.0606,bought,1,1.0908,0.99,1.0751
+2027-01-02T01:07:40+00:00,wta-gadecki-akugue-2027-01-01,Olivia Gadecki vs Noma Noha Akugue,Noma Noha Akugue,wta,women,underdog ahead,5-7 0-1,0.335,0.67,0.66,0.7455,0.0602,bought,1.0,0.4915,0.82,0.4042
+2027-01-02T01:28:15+00:00,utr-nawarat-vanderm-2027-01-01,"Nawarathna, Mineth vs van der Merwe, Wihan","Nawarathna, Mineth",utr,men,underdog ahead,6-2 5-4,0.26,0.77,0.73,0.836,0.0537,bought,1.0,0.3511,1.37,0.4801
+2027-01-02T01:33:47+00:00,wta-dolehid-aksu-2027-01-01,Caroline Dolehide vs Ayla Aksu Kahraman,Caroline Dolehide,wta,women,favorite,3-2,0.725,0.66,0.66,0.7803,0.1047,bought,1,0.4915,1.23,0.6055
+2027-01-02T01:34:53+00:00,atp-kwon-rocha-2027-01-01,Soon-Woo Kwon vs Henrique Rocha,Soon-Woo Kwon,atp,men,favorite,6-4 1-6 1-0,0.685,0.62,0.58,0.6964,0.0601,bought,0,-1.0292,0.95,-0.975
+2027-01-02T01:35:59+00:00,utr-asakura-ito-2027-01-01,"Asakura, Uta vs Ito, Moka","Asakura, Uta",utr,women,even match,3-2,0.55,0.56,0.53,0.639,0.0618,bought,0,-1.0327,0.78,-0.8058
 2027-01-02T01:45:53+00:00,utr-pesci-sugiyam-2027-01-01,"Pesci, Alice vs Sugiyama, Yuna","Pesci, Alice",utr,women,even match,4-1,0.51,0.67,0.69,0.7512,0.0659,gone,,,,
 2027-01-02T02:24:48+00:00,wta-begu-day-2027-01-01,Irina-Camelia Begu vs Kayla Day,Kayla Day,wta,women,favorite,3-3,0.65,0.54,0.6,0.6301,0.0729,gone,,,,
 2027-01-02T02:35:23+00:00,atp-hewitt-bu-2027-01-01,Cruz Hewitt vs Yunchaokete Bu,Yunchaokete Bu,atp,men,favorite,2-4,0.745,0.78,0.82,0.8678,0.0759,gone,,,,
+2027-01-02T02:50:33+00:00,wta-montgom-podoros-2027-01-01,Robin Montgomery vs Nadia Podoroska,Robin Montgomery,wta,women,favorite,6-2 3-3,0.67,0.8,0.78,0.8685,0.0574,bought,,,,
+2027-01-02T03:03:37+00:00,itf-dhamne1-stromb2-2027-01-02,Manas Dhamne vs Robert Strombachs,Robert Strombachs,itf,men,favorite,4-4,0.625,0.5,0.63,0.6048,0.0874,gone,,,,
