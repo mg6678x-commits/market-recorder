@@ -2,41 +2,41 @@
 
 ## Locked version
 
-Since Jan 1 2027, 1:30 PM ET. $1 a bet, full fee. 36 signals: 18 finished, 3 open, 15 got away.
+Since Jan 1 2027, 1:30 PM ET. $1 a bet, full fee. 36 signals: 19 finished, 2 open, 15 got away.
 
 | | Bets | Won | Avg price | Profit | Return | Range |
 |---|---|---|---|---|---|---|
-| all | 18 | 67% | 0.62 | +0.40 | +2.2% | too few days yet |
-| men | 8 | 62% | 0.59 | -0.22 | -2.8% | too few days yet |
+| all | 19 | 68% | 0.62 | +1.10 | +5.8% | too few days yet |
+| men | 9 | 67% | 0.59 | +0.47 | +5.3% | too few days yet |
 | women | 10 | 70% | 0.65 | +0.63 | +6.3% | too few days yet |
 | underdog ahead | 3 | 100% | 0.67 | +1.43 | +47.6% | too few days yet |
 | even match | 5 | 60% | 0.63 | -0.87 | -17.5% | too few days yet |
-| favorite | 10 | 60% | 0.60 | -0.15 | -1.5% | too few days yet |
-| itf | 2 | 0% | 0.51 | -2.07 | -103.4% | too few days yet |
+| favorite | 11 | 64% | 0.60 | +0.54 | +5.0% | too few days yet |
+| itf | 3 | 33% | 0.53 | -1.37 | -45.8% | too few days yet |
 | utr | 4 | 50% | 0.59 | -1.18 | -29.5% | too few days yet |
 | atp | 4 | 75% | 0.60 | +0.96 | +24.1% | too few days yet |
 | wta | 8 | 88% | 0.68 | +2.69 | +33.6% | too few days yet |
 
-Same bets sized by confidence: +0.96 on $19 (+5.1%).
+Same bets sized by confidence: +1.32 on $19 (+6.7%).
 
 ## Lessons from the first bot: no W15, W35 or set 3
 
-Since Jan 1 2027, 1:30 PM ET. $1 a bet, full fee. 32 signals: 16 finished, 3 open, 13 got away.
+Since Jan 1 2027, 1:30 PM ET. $1 a bet, full fee. 32 signals: 17 finished, 2 open, 13 got away.
 
 | | Bets | Won | Avg price | Profit | Return | Range |
 |---|---|---|---|---|---|---|
-| all | 16 | 75% | 0.63 | +2.47 | +15.4% | too few days yet |
-| men | 7 | 71% | 0.59 | +0.81 | +11.5% | too few days yet |
+| all | 17 | 76% | 0.63 | +3.16 | +18.6% | too few days yet |
+| men | 8 | 75% | 0.59 | +1.50 | +18.8% | too few days yet |
 | women | 9 | 78% | 0.66 | +1.66 | +18.4% | too few days yet |
 | underdog ahead | 3 | 100% | 0.67 | +1.43 | +47.6% | too few days yet |
 | even match | 5 | 60% | 0.63 | -0.87 | -17.5% | too few days yet |
-| favorite | 8 | 75% | 0.62 | +1.91 | +23.9% | too few days yet |
-| itf | 1 | 0% | 0.48 | -1.04 | -103.6% | too few days yet |
+| favorite | 9 | 78% | 0.61 | +2.61 | +29.0% | too few days yet |
+| itf | 2 | 50% | 0.53 | -0.34 | -17.1% | too few days yet |
 | utr | 4 | 50% | 0.59 | -1.18 | -29.5% | too few days yet |
 | atp | 3 | 100% | 0.61 | +1.99 | +66.4% | too few days yet |
 | wta | 8 | 88% | 0.68 | +2.69 | +33.6% | too few days yet |
 
-Same bets sized by confidence: +2.47 on $18 (+14.1%).
+Same bets sized by confidence: +2.83 on $18 (+15.7%).
 
 ## Opponent back from a 4-8 week break
 
@@ -96,22 +96,22 @@ Same bets sized by confidence: +1.11 on $22 (+5.0%).
 
 ## With court speed
 
-Since Jan 1 2027, 2:00 PM ET. $1 a bet, full fee. 36 signals: 17 finished, 3 open, 16 got away.
+Since Jan 1 2027, 2:00 PM ET. $1 a bet, full fee. 36 signals: 18 finished, 2 open, 16 got away.
 
 | | Bets | Won | Avg price | Profit | Return | Range |
 |---|---|---|---|---|---|---|
-| all | 17 | 65% | 0.63 | -0.27 | -1.6% | too few days yet |
-| men | 7 | 57% | 0.59 | -0.90 | -12.8% | too few days yet |
+| all | 18 | 67% | 0.62 | +0.42 | +2.4% | too few days yet |
+| men | 8 | 62% | 0.59 | -0.20 | -2.5% | too few days yet |
 | women | 10 | 70% | 0.65 | +0.63 | +6.3% | too few days yet |
 | underdog ahead | 3 | 100% | 0.69 | +1.29 | +43.0% | too few days yet |
 | even match | 4 | 50% | 0.63 | -1.41 | -35.3% | too few days yet |
-| favorite | 10 | 60% | 0.60 | -0.15 | -1.5% | too few days yet |
-| itf | 2 | 0% | 0.51 | -2.07 | -103.4% | too few days yet |
+| favorite | 11 | 64% | 0.60 | +0.54 | +5.0% | too few days yet |
+| itf | 3 | 33% | 0.53 | -1.37 | -45.8% | too few days yet |
 | utr | 3 | 33% | 0.57 | -1.72 | -57.3% | too few days yet |
 | atp | 4 | 75% | 0.62 | +0.83 | +20.6% | too few days yet |
 | wta | 8 | 88% | 0.68 | +2.69 | +33.6% | too few days yet |
 
-Same bets sized by confidence: -0.14 on $18 (-0.8%).
+Same bets sized by confidence: +0.23 on $18 (+1.2%).
 
 ## Picky: hard court, set-1 winner, 5-8% edge
 
@@ -135,5 +135,5 @@ Since Jan 1 2027, 6:00 PM ET. Rules in ideas.py, written down before these match
 |---|---|---|---|---|---|
 | Second bet on the same player | 2 | 100% | +0.64 | +32.0% | too few days yet |
 | Right after set 1 | 2 | 100% | +1.03 | +51.4% | too few days yet |
-| Close to even odds (-105 to -150) | 5 | 40% | -1.09 | -21.8% | too few days yet |
+| Close to even odds (-105 to -150) | 6 | 50% | -0.39 | -6.6% | too few days yet |
 | Edge of 8% or more | 4 | 50% | -1.00 | -24.9% | too few days yet |
