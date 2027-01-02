@@ -15,7 +15,7 @@ jobs:
     timeout-minutes: 200
     strategy:
       fail-fast: false
-      max-parallel: 6
+      max-parallel: 2
       matrix:
         coin: ${{ fromJSON(inputs.coins) }}
     env:
