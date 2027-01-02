@@ -1,0 +1,35 @@
+name: kalshi-more
+# One-off research: the rest of Kalshi's last-minute coin trades. No orders, no keys. Started by hand only.
+on:
+  workflow_dispatch:
+    inputs:
+      coins:
+        default: '["BTC", "ETH", "SOL", "XRP", "DOGE", "BNB", "ZEC", "HYPE"]'
+      minutes:
+        default: "100"
+permissions:
+  contents: read
+jobs:
+  get:
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        coin: ${{ fromJSON(inputs.coins) }}
+    env:
+      DEEP_OUT: /tmp/work
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests numpy
+      - run: cd research/last_minute && python -u more.py ${{ matrix.coin }} ${{ inputs.minutes }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: more-${{ matrix.coin }}
+          path: /tmp/work
+          retention-days: 30
