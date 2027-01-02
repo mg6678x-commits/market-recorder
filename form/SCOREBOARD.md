@@ -2,7 +2,7 @@
 
 ## Locked version
 
-Since Jan 1 2027, 1:30 PM ET. $1 a bet, full fee. 37 signals: 20 finished, 2 open, 15 got away.
+Since Jan 1 2027, 1:30 PM ET. $1 a bet, full fee. 38 signals: 20 finished, 3 open, 15 got away.
 
 | | Bets | Won | Avg price | Profit | Return | Range |
 |---|---|---|---|---|---|---|
@@ -21,7 +21,7 @@ Same bets sized by confidence: -0.50 on $21 (-2.3%).
 
 ## Lessons from the first bot: no W15, W35 or set 3
 
-Since Jan 1 2027, 1:30 PM ET. $1 a bet, full fee. 33 signals: 18 finished, 2 open, 13 got away.
+Since Jan 1 2027, 1:30 PM ET. $1 a bet, full fee. 34 signals: 18 finished, 3 open, 13 got away.
 
 | | Bets | Won | Avg price | Profit | Return | Range |
 |---|---|---|---|---|---|---|
@@ -58,45 +58,45 @@ Same bets sized by confidence: -1.57 on $10 (-15.2%).
 
 ## Taught on our own data
 
-Since Jan 1 2027, 5:00 PM ET. $1 a bet, full fee. 40 signals: 22 finished, 4 open, 14 got away.
+Since Jan 1 2027, 5:00 PM ET. $1 a bet, full fee. 41 signals: 23 finished, 4 open, 14 got away.
 
 | | Bets | Won | Avg price | Profit | Return | Range |
 |---|---|---|---|---|---|---|
-| all | 22 | 68% | 0.67 | -0.16 | -0.7% | too few days yet |
-| men | 9 | 56% | 0.64 | -1.88 | -20.9% | too few days yet |
+| all | 23 | 70% | 0.68 | +0.03 | +0.1% | too few days yet |
+| men | 10 | 60% | 0.66 | -1.68 | -16.8% | too few days yet |
 | women | 13 | 77% | 0.69 | +1.71 | +13.2% | too few days yet |
 | underdog ahead | 8 | 75% | 0.64 | +1.37 | +17.1% | too few days yet |
 | even match | 5 | 60% | 0.65 | -0.94 | -18.8% | too few days yet |
-| favorite | 9 | 67% | 0.71 | -0.59 | -6.6% | too few days yet |
+| favorite | 10 | 70% | 0.72 | -0.40 | -4.0% | too few days yet |
 | itf | 4 | 75% | 0.64 | +0.90 | +22.6% | too few days yet |
-| utr | 8 | 62% | 0.70 | -1.55 | -19.4% | too few days yet |
+| utr | 9 | 67% | 0.72 | -1.36 | -15.1% | too few days yet |
 | atp | 4 | 50% | 0.63 | -1.30 | -32.5% | too few days yet |
 | wta | 6 | 83% | 0.67 | +1.79 | +29.8% | too few days yet |
 
-Same bets sized by confidence: +0.21 on $27 (+0.8%).
+Same bets sized by confidence: +0.43 on $28 (+1.6%).
 
 ## Our own data, no W15, W35 or set 3
 
-Since Jan 1 2027, 5:00 PM ET. $1 a bet, full fee. 35 signals: 18 finished, 4 open, 13 got away.
+Since Jan 1 2027, 5:00 PM ET. $1 a bet, full fee. 36 signals: 19 finished, 4 open, 13 got away.
 
 | | Bets | Won | Avg price | Profit | Return | Range |
 |---|---|---|---|---|---|---|
-| all | 18 | 72% | 0.68 | +0.72 | +4.0% | too few days yet |
-| men | 8 | 62% | 0.66 | -0.84 | -10.5% | too few days yet |
+| all | 19 | 74% | 0.69 | +0.92 | +4.8% | too few days yet |
+| men | 9 | 67% | 0.68 | -0.65 | -7.2% | too few days yet |
 | women | 10 | 80% | 0.70 | +1.57 | +15.7% | too few days yet |
 | underdog ahead | 6 | 83% | 0.66 | +1.39 | +23.1% | too few days yet |
 | even match | 5 | 60% | 0.65 | -0.94 | -18.8% | too few days yet |
-| favorite | 7 | 71% | 0.72 | +0.28 | +4.0% | too few days yet |
+| favorite | 8 | 75% | 0.73 | +0.47 | +5.9% | too few days yet |
 | itf | 1 | 100% | 0.56 | +0.76 | +75.5% | too few days yet |
-| utr | 8 | 62% | 0.70 | -1.55 | -19.4% | too few days yet |
+| utr | 9 | 67% | 0.72 | -1.36 | -15.1% | too few days yet |
 | atp | 3 | 67% | 0.68 | -0.26 | -8.8% | too few days yet |
 | wta | 6 | 83% | 0.67 | +1.79 | +29.8% | too few days yet |
 
-Same bets sized by confidence: +1.11 on $22 (+5.0%).
+Same bets sized by confidence: +1.34 on $24 (+5.7%).
 
 ## With court speed
 
-Since Jan 1 2027, 2:00 PM ET. $1 a bet, full fee. 37 signals: 19 finished, 2 open, 16 got away.
+Since Jan 1 2027, 2:00 PM ET. $1 a bet, full fee. 38 signals: 19 finished, 3 open, 16 got away.
 
 | | Bets | Won | Avg price | Profit | Return | Range |
 |---|---|---|---|---|---|---|
