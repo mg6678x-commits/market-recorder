@@ -2,7 +2,7 @@
 
 ## Locked version
 
-Since Jan 1 2027, 1:30 PM ET. $1 a bet, full fee. 36 signals: 19 finished, 2 open, 15 got away.
+Since Jan 1 2027, 1:30 PM ET. $1 a bet, full fee. 37 signals: 19 finished, 3 open, 15 got away.
 
 | | Bets | Won | Avg price | Profit | Return | Range |
 |---|---|---|---|---|---|---|
@@ -21,7 +21,7 @@ Same bets sized by confidence: +1.32 on $19 (+6.7%).
 
 ## Lessons from the first bot: no W15, W35 or set 3
 
-Since Jan 1 2027, 1:30 PM ET. $1 a bet, full fee. 32 signals: 17 finished, 2 open, 13 got away.
+Since Jan 1 2027, 1:30 PM ET. $1 a bet, full fee. 33 signals: 17 finished, 3 open, 13 got away.
 
 | | Bets | Won | Avg price | Profit | Return | Range |
 |---|---|---|---|---|---|---|
@@ -58,7 +58,7 @@ Same bets sized by confidence: +0.24 on $9 (+2.8%).
 
 ## Taught on our own data
 
-Since Jan 1 2027, 5:00 PM ET. $1 a bet, full fee. 34 signals: 21 finished, 1 open, 12 got away.
+Since Jan 1 2027, 5:00 PM ET. $1 a bet, full fee. 40 signals: 21 finished, 5 open, 14 got away.
 
 | | Bets | Won | Avg price | Profit | Return | Range |
 |---|---|---|---|---|---|---|
@@ -77,7 +77,7 @@ Same bets sized by confidence: -0.05 on $25 (-0.2%).
 
 ## Our own data, no W15, W35 or set 3
 
-Since Jan 1 2027, 5:00 PM ET. $1 a bet, full fee. 31 signals: 18 finished, 1 open, 12 got away.
+Since Jan 1 2027, 5:00 PM ET. $1 a bet, full fee. 35 signals: 18 finished, 4 open, 13 got away.
 
 | | Bets | Won | Avg price | Profit | Return | Range |
 |---|---|---|---|---|---|---|
@@ -96,7 +96,7 @@ Same bets sized by confidence: +1.11 on $22 (+5.0%).
 
 ## With court speed
 
-Since Jan 1 2027, 2:00 PM ET. $1 a bet, full fee. 36 signals: 18 finished, 2 open, 16 got away.
+Since Jan 1 2027, 2:00 PM ET. $1 a bet, full fee. 37 signals: 18 finished, 3 open, 16 got away.
 
 | | Bets | Won | Avg price | Profit | Return | Range |
 |---|---|---|---|---|---|---|
