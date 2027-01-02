@@ -55,41 +55,41 @@ Same bets sized by confidence: +0.77 on $8 (+9.6%).
 
 ## Taught on our own data
 
-Since Jan 1 2027, 5:00 PM ET. $1 a bet, full fee. 30 signals: 17 finished, 2 open, 11 got away.
+Since Jan 1 2027, 5:00 PM ET. $1 a bet, full fee. 30 signals: 18 finished, 1 open, 11 got away.
 
 | | Bets | Won | Avg price | Profit | Return | Range |
 |---|---|---|---|---|---|---|
-| all | 17 | 65% | 0.67 | -0.85 | -5.0% | too few days yet |
+| all | 18 | 67% | 0.68 | -0.63 | -3.5% | too few days yet |
 | men | 8 | 62% | 0.66 | -0.84 | -10.5% | too few days yet |
-| women | 9 | 67% | 0.68 | -0.01 | -0.1% | too few days yet |
+| women | 10 | 70% | 0.69 | +0.21 | +2.1% | too few days yet |
 | underdog ahead | 7 | 71% | 0.66 | +0.36 | +5.2% | too few days yet |
 | even match | 3 | 67% | 0.68 | -0.24 | -7.9% | too few days yet |
-| favorite | 7 | 57% | 0.67 | -0.98 | -14.0% | too few days yet |
+| favorite | 8 | 62% | 0.69 | -0.76 | -9.5% | too few days yet |
 | itf | 2 | 50% | 0.61 | -0.27 | -13.4% | too few days yet |
-| utr | 5 | 60% | 0.72 | -1.07 | -21.4% | too few days yet |
+| utr | 6 | 67% | 0.74 | -0.85 | -14.2% | too few days yet |
 | atp | 4 | 50% | 0.63 | -1.30 | -32.5% | too few days yet |
 | wta | 6 | 83% | 0.67 | +1.79 | +29.8% | too few days yet |
 
-Same bets sized by confidence: -0.37 on $19 (-1.9%).
+Same bets sized by confidence: +0.05 on $21 (+0.2%).
 
 ## Our own data, no W15, W35 or set 3
 
-Since Jan 1 2027, 5:00 PM ET. $1 a bet, full fee. 28 signals: 15 finished, 2 open, 11 got away.
+Since Jan 1 2027, 5:00 PM ET. $1 a bet, full fee. 28 signals: 16 finished, 1 open, 11 got away.
 
 | | Bets | Won | Avg price | Profit | Return | Range |
 |---|---|---|---|---|---|---|
-| all | 15 | 73% | 0.68 | +1.21 | +8.0% | too few days yet |
+| all | 16 | 75% | 0.69 | +1.43 | +8.9% | too few days yet |
 | men | 7 | 71% | 0.69 | +0.20 | +2.8% | too few days yet |
-| women | 8 | 75% | 0.68 | +1.01 | +12.6% | too few days yet |
+| women | 9 | 78% | 0.69 | +1.23 | +13.7% | too few days yet |
 | underdog ahead | 6 | 83% | 0.66 | +1.39 | +23.1% | too few days yet |
 | even match | 3 | 67% | 0.68 | -0.24 | -7.9% | too few days yet |
-| favorite | 6 | 67% | 0.71 | +0.06 | +0.9% | too few days yet |
+| favorite | 7 | 71% | 0.72 | +0.28 | +4.0% | too few days yet |
 | itf | 1 | 100% | 0.56 | +0.76 | +75.5% | too few days yet |
-| utr | 5 | 60% | 0.72 | -1.07 | -21.4% | too few days yet |
+| utr | 6 | 67% | 0.74 | -0.85 | -14.2% | too few days yet |
 | atp | 3 | 67% | 0.68 | -0.26 | -8.8% | too few days yet |
 | wta | 6 | 83% | 0.67 | +1.79 | +29.8% | too few days yet |
 
-Same bets sized by confidence: +1.63 on $18 (+9.3%).
+Same bets sized by confidence: +2.04 on $19 (+10.5%).
 
 ## With court speed
 

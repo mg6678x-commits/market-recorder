@@ -28,4 +28,4 @@ time_utc,slug,match,pick,level,tour,group,score,prior,seen,price,chance,edge,sta
 2027-01-02T07:23:51+00:00,atp-shimabu-basavar-2027-01-01,Sho Shimabukuro vs Nishesh Basavareddy,Nishesh Basavareddy,atp,men,favorite,1-4,0.725,0.84,0.86,0.9071,0.0578,gone,,,,
 2027-01-02T08:02:54+00:00,itf-bhamid1-golovi1-2027-01-02,Shrivalli Rashmikaa Bhamidipaty vs Maria Golovina,Shrivalli Rashmikaa Bhamidipaty,itf,women,underdog ahead,6-3 1-1,0.38,0.67,0.66,0.7555,0.0701,bought,0.0,-1.0236,0.94,-0.9623
 2027-01-02T08:14:22+00:00,utr-jacquem-koender-2027-01-01,"Jacquemin, Gabriel vs Koenders, Rein","Jacquemin, Gabriel",utr,men,underdog ahead,3-0,0.385,0.73,0.73,0.8016,0.0579,bought,1.0,0.3511,0.86,0.3012
-2027-01-02T08:30:20+00:00,utr-knezkov-fojcik-2027-01-01,"Knezkova, Nelly vs Fojcik, Lea","Knezkova, Nelly",utr,women,favorite,3-0,0.63,0.81,0.81,0.9098,0.0891,bought,,,,
+2027-01-02T08:30:20+00:00,utr-knezkov-fojcik-2027-01-01,"Knezkova, Nelly vs Fojcik, Lea","Knezkova, Nelly",utr,women,favorite,3-0,0.63,0.81,0.81,0.9098,0.0891,bought,1,0.2214,1.88,0.4152
