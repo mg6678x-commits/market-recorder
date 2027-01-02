@@ -18,20 +18,20 @@ Record only, no bets. A jump = Kalshi's middle price moves 4c+ within 10 seconds
 | 120 | 103% | 3% | -4.5 (4) |
 | 300 | 100% | 6% | -2.8 (8) |
 
-## Tennis: 809 jumps in 59 markets
+## Tennis: 831 jumps in 61 markets
 
 | Seconds after | Polymarket US has moved | Still 1c+ cheap after fees | Avg result if bought then (c per share, vs Kalshi 5 min later) |
 |---|---|---|---|
-| 1 | 71% | 19% | +3.6 (151) |
-| 2 | 71% | 19% | +3.6 (151) |
+| 1 | 71% | 18% | +3.6 (151) |
+| 2 | 71% | 18% | +3.6 (151) |
 | 5 | 96% | 0% | -2.1 (3) |
 | 10 | 97% | 0% | +2.1 (4) |
 | 20 | 97% | 2% | -2.0 (14) |
 | 30 | 98% | 7% | +0.1 (57) |
-| 45 | 100% | 21% | -1.9 (169) |
-| 60 | 104% | 26% | -2.3 (214) |
-| 120 | 102% | 30% | -2.5 (246) |
-| 300 | 95% | 37% | -2.1 (302) |
+| 45 | 101% | 21% | -2.1 (175) |
+| 60 | 105% | 27% | -2.4 (222) |
+| 120 | 104% | 30% | -2.6 (250) |
+| 300 | 95% | 37% | -2.1 (310) |
 
 ## Other live games: 1772 jumps in 141 markets
 
@@ -48,18 +48,18 @@ Record only, no bets. A jump = Kalshi's middle price moves 4c+ within 10 seconds
 | 120 | 108% | 26% | -1.7 (455) |
 | 300 | 100% | 33% | -2.1 (592) |
 
-Cheap offers checked in the real order book: 9639, middle size 1 shares.
+Cheap offers checked in the real order book: 9644, middle size 1 shares.
 
 
-## Would an order get there in time? 6164 cheap prices
+## Would an order get there in time? 6172 cheap prices
 
 Profit = up to 20 shares each, after the fee, judged by Kalshi's price 5 minutes later.
 
 | Seconds after we saw it | Still there (1+ share) | Middle size | Cents a share | Profit if all bought |
 |---|---|---|---|---|
-| 0.1 | 28% | 20 | +1.9 | $+393.23 |
-| 0.6 | 22% | 19 | +1.5 | $+231.21 |
-| 1.1 | 18% | 18 | +1.3 | $+157.69 |
-| 1.6 | 15% | 19 | +1.3 | $+132.78 |
-| 2.6 | 12% | 20 | +1.5 | $+117.91 |
+| 0.1 | 28% | 20 | +1.9 | $+393.32 |
+| 0.6 | 22% | 19 | +1.5 | $+231.14 |
+| 1.1 | 18% | 18 | +1.3 | $+157.62 |
+| 1.6 | 15% | 20 | +1.3 | $+132.71 |
+| 2.6 | 12% | 20 | +1.5 | $+117.85 |
 
