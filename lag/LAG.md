@@ -18,20 +18,20 @@ Record only, no bets. A jump = Kalshi's middle price moves 4c+ within 10 seconds
 | 120 | 102% | 3% | -4.5 (4) |
 | 300 | 99% | 6% | -2.8 (8) |
 
-## Tennis: 753 jumps in 56 markets
+## Tennis: 773 jumps in 56 markets
 
 | Seconds after | Polymarket US has moved | Still 1c+ cheap after fees | Avg result if bought then (c per share, vs Kalshi 5 min later) |
 |---|---|---|---|
-| 1 | 69% | 20% | +3.5 (150) |
-| 2 | 69% | 20% | +3.5 (150) |
-| 5 | 96% | 0% | +1.3 (2) |
-| 10 | 97% | 0% | +5.8 (3) |
-| 20 | 97% | 2% | -1.4 (13) |
-| 30 | 98% | 7% | +0.3 (54) |
-| 45 | 101% | 21% | -1.6 (157) |
-| 60 | 105% | 26% | -2.2 (199) |
-| 120 | 104% | 31% | -2.5 (230) |
-| 300 | 98% | 37% | -2.1 (278) |
+| 1 | 70% | 19% | +3.5 (150) |
+| 2 | 70% | 19% | +3.5 (150) |
+| 5 | 96% | 0% | -2.1 (3) |
+| 10 | 96% | 1% | +2.1 (4) |
+| 20 | 97% | 2% | -2.0 (14) |
+| 30 | 98% | 7% | +0.1 (55) |
+| 45 | 100% | 21% | -2.1 (162) |
+| 60 | 105% | 27% | -2.5 (206) |
+| 120 | 103% | 30% | -2.7 (235) |
+| 300 | 95% | 37% | -2.1 (288) |
 
 ## Other live games: 1772 jumps in 141 markets
 
@@ -48,18 +48,18 @@ Record only, no bets. A jump = Kalshi's middle price moves 4c+ within 10 seconds
 | 120 | 108% | 26% | -1.7 (455) |
 | 300 | 100% | 33% | -2.1 (592) |
 
-Cheap offers checked in the real order book: 8531, middle size 1 shares.
+Cheap offers checked in the real order book: 9227, middle size 1 shares.
 
 
-## Would an order get there in time? 5054 cheap prices
+## Would an order get there in time? 5750 cheap prices
 
 Profit = up to 20 shares each, after the fee, judged by Kalshi's price 5 minutes later.
 
 | Seconds after we saw it | Still there (1+ share) | Middle size | Cents a share | Profit if all bought |
 |---|---|---|---|---|
-| 0.1 | 33% | 24 | +2.0 | $+393.09 |
-| 0.6 | 26% | 24 | +1.6 | $+234.14 |
-| 1.1 | 20% | 25 | +1.4 | $+157.65 |
-| 1.6 | 17% | 25 | +1.4 | $+132.86 |
-| 2.6 | 13% | 25 | +1.6 | $+116.91 |
+| 0.1 | 28% | 24 | +2.0 | $+390.72 |
+| 0.6 | 22% | 22 | +1.6 | $+231.55 |
+| 1.1 | 18% | 25 | +1.4 | $+157.69 |
+| 1.6 | 14% | 25 | +1.4 | $+132.86 |
+| 2.6 | 11% | 25 | +1.6 | $+116.91 |
 
