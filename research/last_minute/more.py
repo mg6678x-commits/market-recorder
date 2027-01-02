@@ -1,7 +1,7 @@
 """The rest of Kalshi's 15-minute coin markets, newest first: the half collect.py skipped since Nov 19, then everything older (from
 Kalshi's archive). Markets already decided a minute before the end are skipped, since nobody can bet them. Public data, no orders.
-  python more.py <coin> <minutes>"""
-import math, os, pickle, sys, time
+  python more.py <coin> <minutes> [only markets before this day, like 2026-08-19]"""
+import calendar, math, os, pickle, sys, time
 import numpy as np
 import collect as c
 CUT = 1795737600          # Nov 27 2026: older trades are in the archive
@@ -17,10 +17,13 @@ def close(p, strike):
     return abs(math.log((p[-61] + gap) / strike)) / sd < 5
 
 
-def main(coin, minutes):
+def main(coin, minutes, before=None):
     os.makedirs(c.OUT, exist_ok=True)
     stop, L, real = time.time() + minutes * 60, c.listing(f"KX{coin}15M"), c.scan.get
     want = [r for r in L if r[4] >= 300 and (r[0] < NEW or (r[0] // 900) % 2)][::-1]
+    if before:
+        end = calendar.timegm(time.strptime(before, "%Y-%m-%d"))
+        want = [r for r in want if r[0] < end]
     print(len(want), "markets to look at", flush=True)
     strikes, days, got, asked, t0 = {r[0]: r[2] for r in L}, {}, [], 0, time.time()
     save = lambda: pickle.dump(dict(coin=coin, strikes=strikes, rows=got), open(f"{c.OUT}/more_{coin}.pkl", "wb"))
@@ -56,4 +59,4 @@ def main(coin, minutes):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], float(sys.argv[2]))
+    main(sys.argv[1], float(sys.argv[2]), *sys.argv[3:4])

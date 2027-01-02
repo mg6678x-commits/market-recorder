@@ -1,35 +1,41 @@
 name: kalshi-more
 # One-off research: the rest of Kalshi's last-minute coin trades. No orders, no keys. Started by hand only.
+# 2 machines at most, so the bots keep theirs.
 on:
   workflow_dispatch:
     inputs:
-      coins:
-        default: '["BTC", "ETH", "SOL", "XRP", "DOGE", "BNB", "ZEC", "HYPE"]'
+      jobs:
+        description: coin and the day to start before (older ones only)
+        default: '["BTC 2026-11-12", "ETH 2026-08-19", "SOL 2026-07-09", "BNB 2026-06-28", "ZEC 2026-10-22", "XRP 2026-06-01", "DOGE 2026-05-29"]'
       minutes:
-        default: "100"
+        default: "300"
 permissions:
   contents: read
 jobs:
   get:
     runs-on: ubuntu-latest
-    timeout-minutes: 200
+    timeout-minutes: 350
     strategy:
       fail-fast: false
       max-parallel: 2
       matrix:
-        coin: ${{ fromJSON(inputs.coins) }}
+        job: ${{ fromJSON(inputs.jobs) }}
     env:
       DEEP_OUT: /tmp/work
+      JOB: ${{ matrix.job }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install requests numpy
-      - run: cd research/last_minute && python -u more.py ${{ matrix.coin }} ${{ inputs.minutes }}
+      - run: |
+          set -- $JOB
+          echo "COIN=$1" >> "$GITHUB_ENV"
+          cd research/last_minute && python -u more.py "$1" ${{ inputs.minutes }} "$2"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: more-${{ matrix.coin }}
+          name: old-${{ env.COIN }}
           path: /tmp/work
           retention-days: 30
