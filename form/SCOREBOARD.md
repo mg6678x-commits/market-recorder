@@ -2,7 +2,7 @@
 
 ## Locked version
 
-Since Jan 1 2027, 1:30 PM ET. $1 a bet, full fee. 32 signals: 15 finished, 4 open, 13 got away.
+Since Jan 1 2027, 1:30 PM ET. $1 a bet, full fee. 33 signals: 15 finished, 5 open, 13 got away.
 
 | | Bets | Won | Avg price | Profit | Return | Range |
 |---|---|---|---|---|---|---|
@@ -20,7 +20,7 @@ Same bets sized by confidence: +3.56 on $16 (+21.6%).
 
 ## Lessons from the first bot: no W15, W35 or set 3
 
-Since Jan 1 2027, 1:30 PM ET. $1 a bet, full fee. 29 signals: 14 finished, 3 open, 12 got away.
+Since Jan 1 2027, 1:30 PM ET. $1 a bet, full fee. 30 signals: 14 finished, 4 open, 12 got away.
 
 | | Bets | Won | Avg price | Profit | Return | Range |
 |---|---|---|---|---|---|---|
@@ -38,7 +38,7 @@ Same bets sized by confidence: +4.54 on $16 (+29.2%).
 
 ## Opponent back from a 4-8 week break
 
-Since Jan 1 2027, 5:30 PM ET. $1 a bet, full fee. 15 signals: 7 finished, 2 open, 6 got away.
+Since Jan 1 2027, 5:30 PM ET. $1 a bet, full fee. 16 signals: 7 finished, 3 open, 6 got away.
 
 | | Bets | Won | Avg price | Profit | Return | Range |
 |---|---|---|---|---|---|---|
@@ -55,45 +55,45 @@ Same bets sized by confidence: +0.77 on $8 (+9.6%).
 
 ## Taught on our own data
 
-Since Jan 1 2027, 5:00 PM ET. $1 a bet, full fee. 33 signals: 18 finished, 4 open, 11 got away.
+Since Jan 1 2027, 5:00 PM ET. $1 a bet, full fee. 34 signals: 19 finished, 3 open, 12 got away.
 
 | | Bets | Won | Avg price | Profit | Return | Range |
 |---|---|---|---|---|---|---|
-| all | 18 | 67% | 0.68 | -0.63 | -3.5% | too few days yet |
+| all | 19 | 68% | 0.68 | -0.30 | -1.6% | too few days yet |
 | men | 8 | 62% | 0.66 | -0.84 | -10.5% | too few days yet |
-| women | 10 | 70% | 0.69 | +0.21 | +2.1% | too few days yet |
+| women | 11 | 73% | 0.69 | +0.54 | +4.9% | too few days yet |
 | underdog ahead | 7 | 71% | 0.66 | +0.36 | +5.2% | too few days yet |
-| even match | 3 | 67% | 0.68 | -0.24 | -7.9% | too few days yet |
+| even match | 4 | 75% | 0.70 | +0.10 | +2.4% | too few days yet |
 | favorite | 8 | 62% | 0.69 | -0.76 | -9.5% | too few days yet |
 | itf | 2 | 50% | 0.61 | -0.27 | -13.4% | too few days yet |
-| utr | 6 | 67% | 0.74 | -0.85 | -14.2% | too few days yet |
+| utr | 7 | 71% | 0.74 | -0.52 | -7.4% | too few days yet |
 | atp | 4 | 50% | 0.63 | -1.30 | -32.5% | too few days yet |
 | wta | 6 | 83% | 0.67 | +1.79 | +29.8% | too few days yet |
 
-Same bets sized by confidence: +0.05 on $21 (+0.2%).
+Same bets sized by confidence: +0.58 on $23 (+2.5%).
 
 ## Our own data, no W15, W35 or set 3
 
-Since Jan 1 2027, 5:00 PM ET. $1 a bet, full fee. 30 signals: 16 finished, 3 open, 11 got away.
+Since Jan 1 2027, 5:00 PM ET. $1 a bet, full fee. 31 signals: 17 finished, 2 open, 12 got away.
 
 | | Bets | Won | Avg price | Profit | Return | Range |
 |---|---|---|---|---|---|---|
-| all | 16 | 75% | 0.69 | +1.43 | +8.9% | too few days yet |
+| all | 17 | 76% | 0.69 | +1.76 | +10.4% | too few days yet |
 | men | 7 | 71% | 0.69 | +0.20 | +2.8% | too few days yet |
-| women | 9 | 78% | 0.69 | +1.23 | +13.7% | too few days yet |
+| women | 10 | 80% | 0.70 | +1.57 | +15.7% | too few days yet |
 | underdog ahead | 6 | 83% | 0.66 | +1.39 | +23.1% | too few days yet |
-| even match | 3 | 67% | 0.68 | -0.24 | -7.9% | too few days yet |
+| even match | 4 | 75% | 0.70 | +0.10 | +2.4% | too few days yet |
 | favorite | 7 | 71% | 0.72 | +0.28 | +4.0% | too few days yet |
 | itf | 1 | 100% | 0.56 | +0.76 | +75.5% | too few days yet |
-| utr | 6 | 67% | 0.74 | -0.85 | -14.2% | too few days yet |
+| utr | 7 | 71% | 0.74 | -0.52 | -7.4% | too few days yet |
 | atp | 3 | 67% | 0.68 | -0.26 | -8.8% | too few days yet |
 | wta | 6 | 83% | 0.67 | +1.79 | +29.8% | too few days yet |
 
-Same bets sized by confidence: +2.04 on $19 (+10.5%).
+Same bets sized by confidence: +2.58 on $21 (+12.3%).
 
 ## With court speed
 
-Since Jan 1 2027, 2:00 PM ET. $1 a bet, full fee. 32 signals: 14 finished, 4 open, 14 got away.
+Since Jan 1 2027, 2:00 PM ET. $1 a bet, full fee. 33 signals: 14 finished, 5 open, 14 got away.
 
 | | Bets | Won | Avg price | Profit | Return | Range |
 |---|---|---|---|---|---|---|
