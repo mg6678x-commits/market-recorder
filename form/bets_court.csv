@@ -13,10 +13,10 @@ time_utc,slug,match,pick,level,tour,group,score,prior,seen,price,chance,edge,sta
 2027-01-02T01:28:15+00:00,utr-nawarat-vanderm-2027-01-01,"Nawarathna, Mineth vs van der Merwe, Wihan","Nawarathna, Mineth",utr,men,underdog ahead,6-2 5-4,0.26,0.77,0.73,0.836,0.0537,bought,1.0,0.3511,1.37,0.4801
 2027-01-02T01:33:47+00:00,wta-dolehid-aksu-2027-01-01,Caroline Dolehide vs Ayla Aksu Kahraman,Caroline Dolehide,wta,women,favorite,3-2,0.725,0.66,0.66,0.7803,0.1047,bought,1.0,0.4915,1.23,0.6055
 2027-01-02T01:34:53+00:00,atp-kwon-rocha-2027-01-01,Soon-Woo Kwon vs Henrique Rocha,Soon-Woo Kwon,atp,men,favorite,6-4 1-6 1-0,0.685,0.62,0.58,0.7061,0.0697,bought,0.0,-1.0292,1.04,-1.0701
-2027-01-02T01:35:59+00:00,utr-asakura-ito-2027-01-01,"Asakura, Uta vs Ito, Moka","Asakura, Uta",utr,women,even match,3-2,0.55,0.56,0.53,0.639,0.0618,bought,0.0,-1.0327,0.78,-0.8058
+2027-01-02T01:35:59+00:00,utr-asakura-ito-2027-01-01,"Asakura, Uta vs Ito, Moka","Asakura, Uta",utr,women,even match,3-2,0.55,0.56,0.53,0.639,0.0618,bought,0,-1.0327,0.78,-0.8058
 2027-01-02T01:45:53+00:00,utr-pesci-sugiyam-2027-01-01,"Pesci, Alice vs Sugiyama, Yuna","Pesci, Alice",utr,women,even match,4-1,0.51,0.67,0.69,0.7512,0.0659,gone,,,,
 2027-01-02T02:24:48+00:00,wta-begu-day-2027-01-01,Irina-Camelia Begu vs Kayla Day,Kayla Day,wta,women,favorite,3-3,0.65,0.54,0.6,0.6306,0.0734,gone,,,,
 2027-01-02T02:35:23+00:00,atp-hewitt-bu-2027-01-01,Cruz Hewitt vs Yunchaokete Bu,Yunchaokete Bu,atp,men,favorite,2-4,0.745,0.78,0.82,0.8755,0.0836,gone,,,,
-2027-01-02T02:50:33+00:00,wta-montgom-podoros-2027-01-01,Robin Montgomery vs Nadia Podoroska,Robin Montgomery,wta,women,favorite,6-2 3-3,0.67,0.8,0.78,0.8685,0.0574,bought,,,,
+2027-01-02T02:50:33+00:00,wta-montgom-podoros-2027-01-01,Robin Montgomery vs Nadia Podoroska,Robin Montgomery,wta,women,favorite,6-2 3-3,0.67,0.8,0.78,0.8685,0.0574,bought,0,-1.0153,1.39,-1.4135
 2027-01-02T03:03:37+00:00,itf-dhamne1-stromb2-2027-01-02,Manas Dhamne vs Robert Strombachs,Robert Strombachs,itf,men,favorite,4-4,0.625,0.5,0.63,0.6053,0.0879,gone,,,,
 2027-01-02T03:32:11+00:00,wta-sramkov-bronzet-2027-01-01,Rebecca Sramkova vs Lucia Bronzetti,Rebecca Sramkova,wta,women,favorite,6-4 2-3,0.655,0.69,0.73,0.7623,0.0575,gone,,,,
